@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c1123f">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Entrevistas · Seminario III 1746</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c1123f'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f6f1e6' stroke-width='1.4'/%3E%3Cpath d='M16 5l3 11 11 0-11 3-3 11-3-11-11-3 11 0z' fill='%23f6f1e6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  --paper:#f6f1e6; --paper-2:#efe8d9; --card:#fffcf6;
+  --ink:#16202c; --ink-soft:#33415a; --muted:#5f6c7e; --line:#d9cfba; --edge:#16202c;
+  --grid:rgba(22,32,44,.055);
+  --guinda:#c1123f; --cobalt:#1a49c9; --teal:#0f7a70; --amber:#a86f05; --plum:#7c3f6d;
+  --tint-red:#fbe3e7; --tint-blue:#e4ecff; --tint-teal:#dcf1ec; --tint-amber:#fbeed2; --tint-plum:#f4e7f1;
+  --on-accent:#fffcf6;
+  --shadow:6px 6px 0 var(--edge); --shadow-sm:4px 4px 0 var(--edge); --shadow-xs:3px 3px 0 var(--edge);
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --radius:16px; --radius-sm:10px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e1620; --paper-2:#131e2a; --card:#17232f;
+    --ink:#eef3f9; --ink-soft:#c6d3e2; --muted:#93a4b9; --line:#31435a; --edge:#050b12;
+    --grid:rgba(255,255,255,.045);
+    --guinda:#ff5573; --cobalt:#83a8ff; --teal:#4fd0bf; --amber:#f2c257; --plum:#d68fc4;
+    --tint-red:#341a23; --tint-blue:#17233f; --tint-teal:#0f2c2a; --tint-amber:#332711; --tint-plum:#2d1c2b;
+    --on-accent:#0e1620;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e1620; --paper-2:#131e2a; --card:#17232f;
+  --ink:#eef3f9; --ink-soft:#c6d3e2; --muted:#93a4b9; --line:#31435a; --edge:#050b12;
+  --grid:rgba(255,255,255,.045);
+  --guinda:#ff5573; --cobalt:#83a8ff; --teal:#4fd0bf; --amber:#f2c257; --plum:#d68fc4;
+  --tint-red:#341a23; --tint-blue:#17233f; --tint-teal:#0f2c2a; --tint-amber:#332711; --tint-plum:#2d1c2b;
+  --on-accent:#0e1620;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  font-family:var(--sans);color:var(--ink);background:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:48px 48px;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  font-size:clamp(16px,1.15vw + .5vh,20px);line-height:1.4;
+  min-height:100dvh;display:flex;flex-direction:column;
+}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+a{color:var(--cobalt)}
+[hidden]{display:none !important}
+
+/* ── Barra ─────────────────────────────────────────────────────────── */
+.bar{
+  position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:.6rem;
+  padding:.6rem max(16px,env(safe-area-inset-left)) .6rem max(16px,env(safe-area-inset-right));
+  background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:2px solid var(--edge);
+}
+.brand{display:flex;align-items:center;gap:.6rem;min-width:0;margin-right:auto;background:none;border:0;padding:0;text-align:left}
+.brand svg{width:34px;height:34px;flex:none}
+.brand strong{display:block;font-family:var(--display);font-weight:900;font-size:1.05rem;letter-spacing:-.02em;line-height:1.1}
+.brand small{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tbtn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;min-width:44px;padding:0 .8rem;
+  border:2px solid var(--edge);border-radius:999px;background:var(--card);font-weight:700;font-size:.85rem;
+  box-shadow:var(--shadow-xs);transition:transform .12s,box-shadow .12s;text-decoration:none;color:var(--ink)
+}
+.tbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--edge)}
+.tbtn[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.timer{font-family:var(--mono);font-size:1rem;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.timer.is-warn{background:var(--tint-amber)}
+.timer.is-over{background:var(--guinda);color:var(--on-accent)}
+.tbtn .lbl{display:inline}
+@media (max-width:720px){ .tbtn .lbl{display:none} .brand small{display:none} }
+@media (max-width:560px){ .brand > span{display:none} }
+
+main{flex:1;width:100%;max-width:1500px;margin:0 auto;padding:clamp(16px,2.4vw,32px) max(16px,env(safe-area-inset-right)) 32px max(16px,env(safe-area-inset-left))}
+
+/* ── Turnos ────────────────────────────────────────────────────────── */
+.pick-head h1{font-family:var(--display);font-weight:900;font-size:clamp(2rem,4.2vw,3.6rem);letter-spacing:-.03em;line-height:1;margin:0 0 .3em}
+.pick-head h1 em{color:var(--guinda);font-style:italic;font-weight:600}
+.pick-head p{margin:0 0 1rem;color:var(--ink-soft);max-width:62ch}
+.pick-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .8rem;margin:0 0 1.2rem}
+.tally{font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:auto}
+.tally b{color:var(--ink);font-weight:500}
+.teams{list-style:none;margin:0;padding:0;display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr))}
+.trow{display:flex;gap:.6rem;align-items:stretch}
+.team-btn{
+  flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.9rem;text-align:left;
+  padding:.8rem 1rem;min-height:72px;border:2px solid var(--edge);border-radius:var(--radius);background:var(--card);
+  box-shadow:var(--shadow-sm);transition:transform .12s,box-shadow .12s;
+}
+.team-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--edge)}
+.team-btn .hr{font-family:var(--display);font-weight:900;font-size:1.6rem;line-height:1;min-width:1.4em;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+.team-btn .nm{font-family:var(--display);font-weight:600;font-size:clamp(1.1rem,1.6vw,1.4rem);letter-spacing:-.01em;line-height:1.15;min-width:0}
+.team-btn .nm small{display:block;font-family:var(--sans);font-weight:400;font-size:.78rem;color:var(--muted);margin-top:.15rem}
+.team-btn .prog{font-family:var(--mono);font-size:.72rem;padding:.25rem .55rem;border-radius:999px;border:1.5px solid var(--line);color:var(--muted);white-space:nowrap}
+.team-btn .prog.is-on{border-color:var(--teal);background:var(--tint-teal);color:var(--ink)}
+.trow.is-next .team-btn{border-width:3px;background:var(--tint-amber);box-shadow:var(--shadow)}
+.trow.is-next .team-btn .hr{color:var(--guinda)}
+.trow.is-done .team-btn{opacity:.55;box-shadow:none;border-style:dashed}
+.trow.is-done .team-btn .nm{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--teal)}
+.donebtn{flex:none;width:64px;border:2px solid var(--edge);border-radius:var(--radius);background:var(--card);font-size:1.4rem;font-weight:700;box-shadow:var(--shadow-xs);color:var(--muted)}
+.donebtn[aria-pressed="true"]{background:var(--teal);color:var(--on-accent)}
+.tag-next{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;background:var(--guinda);color:var(--on-accent);padding:.1rem .45rem;border-radius:999px;margin-left:.4rem;vertical-align:.2em}
+
+/* ── Vista del equipo ──────────────────────────────────────────────── */
+.stage{display:grid;gap:clamp(16px,2vw,28px);grid-template-columns:1fr}
+@media (min-width:1000px){ .stage{grid-template-columns:minmax(0,1fr) clamp(280px,24vw,360px)} }
+.team-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem 1rem;margin:0 0 .8rem}
+.team-title h1{font-family:var(--display);font-weight:900;font-size:clamp(1.6rem,3vw,2.6rem);letter-spacing:-.03em;line-height:1.02;margin:0}
+.team-title .slot{font-family:var(--mono);font-size:.78rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.team-title .slot.is-done{color:var(--teal)}
+
+.qcard{
+  position:relative;border:3px solid var(--edge);border-radius:calc(var(--radius) + 4px);background:var(--card);box-shadow:var(--shadow);
+  padding:clamp(18px,min(2.6vw,4vh),44px);min-height:clamp(240px,40vh,560px);display:flex;flex-direction:column;
+  border-top-width:14px;border-top-color:var(--accent,var(--edge));
+}
+.qmeta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin-bottom:clamp(12px,2vh,24px)}
+.qblock{font-family:var(--mono);font-size:clamp(.72rem,.9vw,.9rem);letter-spacing:.14em;text-transform:uppercase;padding:.3rem .7rem;border-radius:999px;background:var(--accent-tint,var(--paper-2));color:var(--ink);border:1.5px solid var(--accent,var(--line))}
+.qsub{font-family:var(--mono);font-size:clamp(.72rem,.9vw,.9rem);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.qnum{margin-left:auto;font-family:var(--display);font-weight:900;font-size:clamp(1.6rem,2.6vw,2.6rem);line-height:1;color:var(--accent,var(--ink));font-variant-numeric:tabular-nums}
+.qtext{
+  font-family:var(--display);font-weight:600;letter-spacing:-.015em;line-height:1.16;margin:0;
+  font-size:clamp(1.6rem,2.1vw + 2.2vh,4rem);text-wrap:balance;
+}
+.qtext.is-empty{color:var(--muted);font-weight:400;font-style:italic}
+.qextra{margin:clamp(12px,2vh,22px) 0 0;padding:.8rem 1rem;border-left:6px solid var(--accent,var(--line));background:var(--accent-tint,var(--paper-2));border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.qextra b{display:block;font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+.qextra span{display:block;font-size:clamp(1rem,1.25vw + .3vh,1.45rem);line-height:1.35}
+.qextra small{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:.35rem}
+.who{
+  margin-top:auto;padding-top:clamp(14px,2.4vh,28px);display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;
+}
+.who-lbl{font-family:var(--mono);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.who-name{font-family:var(--sans);font-weight:700;font-size:clamp(1.25rem,1.9vw,2rem);line-height:1.1}
+.who-role{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.who .tbtn{margin-left:auto}
+.follow{
+  margin-top:clamp(12px,2vh,20px);padding:.8rem 1rem;border:2px dashed var(--plum);border-radius:var(--radius-sm);background:var(--tint-plum);
+  display:flex;gap:.8rem;align-items:baseline;
+}
+.follow b{font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);white-space:nowrap}
+.follow span{font-family:var(--display);font-weight:600;font-size:clamp(1.25rem,2vw,2.1rem);line-height:1.15}
+
+.qcard.is-rolling .qtext,.qcard.is-rolling .who,.qcard.is-rolling .qextra{opacity:.18;filter:blur(2px)}
+.qcard.is-in .qtext{animation:rise .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.qcard.is-in .qtext{animation:none}.qcard.is-rolling .qtext{filter:none}}
+
+.controls{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:.8rem;margin-top:clamp(12px,2vh,22px);padding:.7rem 0 max(.7rem,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--paper) 22%)}
+.big{
+  flex:1 1 260px;min-height:clamp(60px,9vh,80px);display:inline-flex;align-items:center;justify-content:center;gap:.7rem;padding:.6rem 1.4rem;
+  border:3px solid var(--edge);border-radius:var(--radius);font-weight:700;font-size:clamp(1.1rem,1.5vw,1.45rem);
+  box-shadow:var(--shadow-sm);transition:transform .12s,box-shadow .12s;
+}
+.big:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--edge)}
+.big.primary{background:var(--guinda);color:var(--on-accent)}
+.big.second{background:var(--card);flex:0 1 220px}
+.big.done{background:var(--teal);color:var(--on-accent);flex:0 1 280px}
+@media (max-width:560px){ details.tcard > summary .st{display:none} .tbody{padding:.8rem} .big{flex:1 1 100%} .big.second,.big.done{flex:1 1 100%;min-height:52px} }
+.big{white-space:nowrap}
+.big kbd{font-family:var(--mono);font-size:.7rem;padding:.15rem .4rem;border:1.5px solid currentColor;border-radius:6px;opacity:.7}
+@media (hover:none){ .big kbd{display:none} }
+
+.chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}
+.chip{
+  display:inline-flex;align-items:center;gap:.45rem;min-height:48px;padding:.35rem .95rem;border:2px solid var(--edge);border-radius:999px;
+  background:var(--card);font-weight:500;font-size:.92rem;transition:background .15s;
+}
+.chip .n{font-family:var(--mono);font-size:.72rem;min-width:1.6em;text-align:center;padding:.1rem .35rem;border-radius:999px;background:var(--paper-2)}
+.chip .dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--c,var(--ink));flex:none}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.chip[aria-pressed="true"] .n{background:var(--paper);color:var(--ink)}
+.chip.is-done{opacity:.5}
+.chips-lbl{width:100%;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:-.1rem}
+
+/* ── Panel lateral ─────────────────────────────────────────────────── */
+.side{display:grid;gap:1rem;align-content:start}
+.panel{border:2px solid var(--edge);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow-xs);padding:1rem 1.1rem}
+.panel h2{font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 .6rem;display:flex;justify-content:space-between;gap:.5rem}
+.crew{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.crew li{display:grid;grid-template-columns:1fr auto;gap:.1rem .6rem;align-items:baseline;padding:.35rem .5rem;border-radius:8px}
+.crew li.is-now{background:var(--tint-amber);outline:2px solid var(--amber)}
+.crew .nm{font-weight:700;font-size:.95rem;line-height:1.2}
+.crew .rl{grid-column:1;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.crew .ct{grid-row:1 / span 2;grid-column:2;align-self:center;font-family:var(--mono);font-size:.78rem;min-width:2em;text-align:center;padding:.15rem .4rem;border-radius:999px;background:var(--paper-2)}
+.crew .ct.is-zero{background:var(--tint-red);color:var(--guinda)}
+.empty-note{margin:0;color:var(--muted);font-size:.9rem}
+details.ficha summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:36px;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+details.ficha summary::-webkit-details-marker{display:none}
+details.ficha summary::after{content:"＋";font-size:1rem}
+details.ficha[open] summary::after{content:"－"}
+.ficha dl{margin:.6rem 0 0;display:grid;gap:.6rem}
+.ficha dt{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ficha dd{margin:.1rem 0 0;font-size:.9rem}
+.hist{margin:0;padding:0;list-style:none;display:grid;gap:.3rem;max-height:40vh;overflow:auto}
+.hist button{width:100%;text-align:left;display:grid;grid-template-columns:2.2em 1fr;gap:.5rem;align-items:baseline;padding:.4rem .5rem;border:0;border-radius:8px;background:none;font-size:.88rem;line-height:1.25}
+.hist button:hover,.hist button.is-cur{background:var(--paper-2)}
+.hist .hn{font-family:var(--mono);font-size:.78rem;color:var(--muted);text-align:right}
+.hist .hw{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:.15rem}
+.linkbtn{border:0;background:none;padding:0;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--guinda);text-decoration:underline;text-underline-offset:3px;min-height:32px}
+
+/* ── Los equipos ───────────────────────────────────────────────────── */
+.stats{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1.1rem}
+.stat{border:2px solid var(--edge);border-radius:var(--radius-sm);background:var(--card);padding:.5rem .9rem;box-shadow:var(--shadow-xs)}
+.stat b{display:block;font-family:var(--display);font-weight:900;font-size:1.7rem;line-height:1}
+.stat span{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.gaps{border:2px dashed var(--amber);background:var(--tint-amber);border-radius:var(--radius);padding:.9rem 1.1rem;margin:0 0 1.4rem}
+.gaps h2{font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0 0 .4rem}
+.gaps ul{margin:0;padding-left:1.2rem;display:grid;gap:.25rem;font-size:.95rem}
+.tlist{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+details.tcard{scroll-margin-top:84px;border:2px solid var(--edge);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow-sm)}
+details.tcard > summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.9rem;align-items:center;padding:.9rem 1.1rem}
+details.tcard > summary::-webkit-details-marker{display:none}
+details.tcard > summary .ord{font-family:var(--display);font-weight:900;font-size:1.6rem;line-height:1;min-width:1.4em;text-align:center;color:var(--muted)}
+details.tcard > summary .nm{font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,1.7vw,1.5rem);line-height:1.15}
+details.tcard > summary .nm small{display:block;font-family:var(--sans);font-weight:400;font-size:.85rem;color:var(--ink-soft);margin-top:.15rem}
+details.tcard > summary .st{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:.25rem .55rem;border-radius:999px;border:1.5px solid var(--line);color:var(--muted);white-space:nowrap}
+details.tcard > summary .st.is-done{border-color:var(--teal);background:var(--tint-teal);color:var(--ink)}
+details.tcard[open] > summary{border-bottom:2px solid var(--edge)}
+.tbody{padding:1.1rem;display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:980px){ .tbody{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)} }
+.tbody .full{grid-column:1 / -1}
+.box{border:1.5px solid var(--line);border-radius:var(--radius-sm);background:var(--paper);padding:.9rem 1rem;min-width:0;overflow-wrap:anywhere}
+.box.blue{background:var(--tint-blue);border-color:color-mix(in srgb,var(--cobalt) 35%,var(--line))}
+.box h3{font-family:var(--mono);font-weight:500;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 .45rem}
+.box p{margin:0 0 .5rem;font-size:.95rem}.box p:last-child{margin:0}
+.box .big-q{font-family:var(--display);font-weight:600;font-size:clamp(1.1rem,1.4vw,1.35rem);line-height:1.25}
+.box ol,.box ul{margin:0;padding-left:1.3rem;display:grid;gap:.35rem;font-size:.95rem}
+.box dl{margin:0;display:grid;gap:.45rem}
+.box dt{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.box dd{margin:.05rem 0 0;font-size:.93rem;white-space:pre-line}
+.box .people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.45rem}
+.people li{padding:.45rem .6rem;border-radius:8px;background:var(--card);border:1.5px solid var(--line);font-weight:700;font-size:.93rem;line-height:1.2}
+.people li span{display:block;font-family:var(--mono);font-weight:500;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--guinda);margin-top:.15rem}
+.people li span.none{color:var(--muted)}
+.fuentes{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.fuentes li{border-left:4px solid var(--teal);padding:.15rem 0 .15rem .75rem}
+.fuentes .etq{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.fuentes .ref{font-size:.93rem;margin:.15rem 0}
+.fuentes .ap{font-size:.88rem;color:var(--ink-soft);margin:.15rem 0 0}
+.fuentes .ln{font-size:.8rem;overflow-wrap:anywhere}
+.ancla{display:inline-block;font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;padding:.05rem .4rem;border-radius:999px;border:1.2px solid var(--line);color:var(--muted);margin-left:.35rem;white-space:nowrap}
+.ancla.lo{border-color:var(--guinda);color:var(--guinda)}
+.mapa3{display:grid;gap:.7rem;grid-template-columns:1fr}
+@media (min-width:760px){ .mapa3{grid-template-columns:repeat(3,1fr)} }
+.flag{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;background:var(--tint-amber);border:1.5px solid var(--amber);color:var(--ink);padding:.1rem .5rem;border-radius:999px;margin:.1rem .3rem .1rem 0}
+.vacio{color:var(--muted);font-style:italic}
+.links{display:flex;flex-wrap:wrap;gap:.5rem}
+.tools-row{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 1rem}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:.7rem 1.1rem;border-radius:999px;font-weight:500;font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:calc(100% - 32px);text-align:center}
+.toast.is-on{opacity:1}
+</style>
+</head>
+<body>
+  <header class="bar">
+    <button class="brand" type="button" id="homeBtn" aria-label="Ver los turnos">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--guinda)"/><circle cx="16" cy="16" r="10.5" fill="none" stroke="var(--paper)" stroke-width="1.3" opacity=".65"/><path d="M16 4.5l3.1 11.4L30.5 19l-11.4 3.1L16 33.5 12.9 22.1 1.5 19l11.4-3.1z" fill="var(--paper)"/></svg>
+      <span><strong>Entrevistas</strong><small>Trabajo final · Seminario III · 1746</small></span>
+    </button>
+    <button class="tbtn timer" type="button" id="timerBtn" hidden title="Tiempo con este equipo. Toca para pausar o seguir." aria-label="Cronómetro">00:00</button>
+    <a class="tbtn" href="#" id="navTurnos" title="Orden de las entrevistas">☰<span class="lbl">Turnos</span></a>
+    <a class="tbtn" href="#equipos" id="navEquipos" title="Todo lo que entregaron los equipos">▤<span class="lbl">Equipos</span></a>
+    <button class="tbtn" type="button" id="themeBtn" title="Cambiar entre modo claro y oscuro" aria-label="Cambiar entre modo claro y oscuro">🌙</button>
+    <button class="tbtn" type="button" id="fsBtn" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
+  </header>
+
+  <main>
+    <!-- Turnos -->
+    <section id="pickView" aria-labelledby="pickTitle">
+      <div class="pick-head">
+        <h1 id="pickTitle">¿A quién <em>le toca?</em></h1>
+        <p>Martes 1 de diciembre · C-102. Las preguntas salen al azar de la guía de la entrevista, todas con la misma probabilidad, y no se repiten con el mismo equipo. Al terminar, marca al equipo con ✓.</p>
+      </div>
+      <div class="pick-tools">
+        <span class="tally" id="tally"></span>
+        <button class="tbtn" type="button" id="shuffleBtn" title="Sortea el orden de los equipos que faltan">🎲 <span>Sortear el orden</span></button>
+      </div>
+      <ol class="teams" id="teams"></ol>
+    </section>
+
+    <!-- Entrevista -->
+    <section id="teamView" hidden aria-labelledby="teamName">
+      <div class="stage">
+        <div>
+          <div class="team-title">
+            <h1 id="teamName"></h1>
+            <span class="slot" id="teamSlot"></span>
+          </div>
+
+          <article class="qcard" id="qcard" aria-live="polite">
+            <div class="qmeta" id="qmeta" hidden>
+              <span class="qblock" id="qblock"></span>
+              <span class="qsub" id="qsub"></span>
+              <span class="qnum" id="qnum"></span>
+            </div>
+            <p class="qtext is-empty" id="qtext">Toca «Sacar pregunta» para empezar.</p>
+            <div class="qextra" id="qextra" hidden><b id="qextraLbl"></b><span id="qextraText"></span><small id="qextraSub"></small></div>
+            <div class="who" id="who" hidden>
+              <span class="who-lbl">Contesta</span>
+              <span class="who-name" id="whoName"></span>
+              <span class="who-role" id="whoRole"></span>
+              <button class="tbtn" type="button" id="otherBtn" title="Elegir a otra persona (tecla P)">↻ <span class="lbl">Otra persona</span></button>
+            </div>
+            <div class="follow" id="follow" hidden><b>Repregunta</b><span id="followText"></span></div>
+          </article>
+
+          <div class="controls">
+            <button class="big primary" type="button" id="drawBtn">🎲 Sacar pregunta <kbd>espacio</kbd></button>
+            <button class="big second" type="button" id="followBtn">↳ Repregunta <kbd>R</kbd></button>
+            <button class="big done" type="button" id="doneBtn">✓ Ya pasó · siguiente</button>
+          </div>
+
+          <div class="chips" id="chips" role="group" aria-label="De qué bloque sale la pregunta">
+            <span class="chips-lbl">Sacar de</span>
+          </div>
+        </div>
+
+        <aside class="side" aria-label="Datos del equipo">
+          <section class="panel">
+            <h2><span>Integrantes</span><span>Preguntas</span></h2>
+            <ul class="crew" id="crew"></ul>
+          </section>
+          <section class="panel">
+            <details class="ficha" id="ficha">
+              <summary title="Lo que entregaron. No hace falta mostrarlo en el proyector.">Ficha del equipo</summary>
+              <dl id="fichaList"></dl>
+              <p style="margin:.7rem 0 0"><a class="linkbtn" id="fichaLink" href="#equipos">Ver todo lo que entregaron</a></p>
+            </details>
+          </section>
+          <section class="panel">
+            <h2><span>Ya preguntadas</span><span id="histCount">0 de 41</span></h2>
+            <ol class="hist" id="hist"></ol>
+            <p class="empty-note" id="histEmpty">Todavía ninguna.</p>
+            <p style="margin:.6rem 0 0"><button class="linkbtn" type="button" id="resetBtn">Empezar de nuevo con este equipo</button></p>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Los equipos -->
+    <section id="allView" hidden aria-labelledby="allTitle">
+      <div class="pick-head">
+        <h1 id="allTitle">Cómo <em>quedaron</em> los equipos</h1>
+        <p>Lo que cada equipo subió al foro: la pregunta del 10 de noviembre, el estado del arte del 17 y las preguntas que les hicimos el 24. Los equipos están en el orden de las entrevistas.</p>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="gaps" id="gaps"><h2>Lo que falta en el foro</h2><ul id="gapList"></ul></div>
+      <div class="tools-row">
+        <button class="tbtn" type="button" id="openAll">＋ <span>Abrir todos</span></button>
+        <button class="tbtn" type="button" id="closeAll">－ <span>Cerrar todos</span></button>
+      </div>
+      <div class="tlist" id="tlist"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ── Equipos (foro de Moodle: 10 y 17 de noviembre; dinámica del 24) ── */
+  const D = [{"id":"future","nombre":"future back to the past","tema":"Amazon Prime Video: anuncios, cobros extra y cancelaciones en México","ind":false,"m":[{"n":"Zoey Atenco Vargas","r":"Datos"},{"n":"Danna Paola Benitez Montiel","r":"Coordinación"},{"n":"Sofia Gomez Monroy","r":"Relatoría"},{"n":"Irene Martinez Acosta","r":"Evidencia"},{"n":"Dafne Judith Romero Barrera","r":"Contraargumento"}],"p":["Su hipótesis dice que los anuncios y los cobros extra empujan a cancelar. ¿Con qué dato de México van a saber que la gente canceló, y que fue por eso?","Una de sus fuentes estudia China y ninguna menciona a México en el título. ¿Qué de lo que encuentran vale para el caso mexicano y qué no?","Llevan tres fuentes. ¿Cuál sería la cuarta: PROFECO, un estudio de mercado, los comunicados de Amazon?"],"a":{"innov":"contrainnovación","sector":"enseñanza, actividades de servicios/profesionales","recorte":"Dónde: México · Cuándo: 2024- 2026 · Quiénes: Personas mayores de 18 años residentes en México que utilizaron prime","clave":"Resistencia a la economía de suscripciones: comportamiento de los consumidores que cuestionan y abandonan servicios de pago recurrente cuando consideran que sus condiciones comerciales ya no justifican el costo de la suscripción.\nIncorporación de publicidad: inclusión de anuncios comerciales durante la reproducción de contenidos audiovisuales en un servicio de streaming de pago.\nPagos adicionales por contenido: cobros independientes de la suscripción para acceder a películas o series mediante renta o compra digital.\nCancelación de suscripción: decisión del consumidor de terminar voluntariamente su contratación y dejar de pagar por el servicio.","preg":"¿En qué medida la incorporación de publicidad y los pagos adicionales por contenido en Amazon Prime Video influyen en la decisión de cancelar la suscripción de los consumidores en México durante 2024-2026?","hip":"La incorporación de publicidad y los cobros adicionales por contenido reducen el valor percibido de Amazon Prime Video, generando inconformidad entre los consumidores y aumentando su disposición a cancelar la suscripción.","cambio":"Si las cancelaciones no estuvieran relacionadas significativamente con la publicidad ni con los pagos adicionales, sino principalmente con factores como el precio general de la suscripción, la falta de contenido atractivo o la situación económica de los consumidores.","buscar":"Amazon: Comunicados oficiales, condiciones de contratación, cambios en los planes de suscripción, incorporación de publicidad y modalidades de renta o compra de contenido.\nPROFECO: Quejas de consumidores, información sobre derechos del consumidor y condiciones comerciales de los servicios digitales.\nEstudios de mercado: Informes sobre hábitos de consumo de streaming, cancelaciones de suscripciones, percepción de precios y fatiga de suscripciones.\nInvestigación académica: Artículos científicos y estudios sobre resistencia del consumidor, valor percibido, comportamiento de compra y economía de suscripciones.","reglas":"","pruebas":"Se reconoce de qué hablamos; Dice algo que no se sabe ya; Le sirve a una empresa del sector; Sabemos qué dato nos haría cambiar de idea"},"b":{"preg":"¿En qué medida la incorporación de publicidad y los pagos adicionales por contenido en Amazon Prime Video influyen en la decisión de cancelar la suscripción de los consumidores en México durante 2024-2026?","subs":["¿Qué cambios relacionados con anuncios, renta o compra de contenido comunicó Amazon para Prime Video durante el periodo?","¿Qué factores relacionados con el valor percibido y la continuidad identifican estudios académicos sobre streaming, y qué tan aplicables son al caso mexicano?"],"hip":"La incorporación de publicidad y los cobros adicionales por contenido reducen el valor percibido de Amazon Prime Video, generando inconformidad entre los consumidores y aumentando su disposición a cancelar la suscripción.","claves":"Suscripciones · Anuncios · Videos · Consumidores · Publicidad · Amazon Prime","sabe":"En el objeto de estudio, el los modelos de adopción tecnológica y en el rol de la experiencia del usuario.","disc":"Cuál es el motor decisivo del comportamiento del expectador, ni en qué etapa actua.","falta":"Análisis del contenido, estudios y comportamiento real, no profundiza en umbrales de precios.","fuentes":[{"etq":"Artículo · las dos","ref":"Carissa, N. E., Erlangga, M., Evik, C. S., & Handayani, P. W. (2023). The influence of perceived usefulness, satisfaction, and personalization on subscription video on demand continuance intentions. CommIT (Communication and Information Technology) Journal, 17(2).","liga":"","aporta":"","ancla":4,"pasa":""},{"etq":"Artículo · las dos","ref":"Tefertiller, A. (2020). Cable cord-cutting and streaming adoption: Advertising avoidance and technology acceptance in television innovation. Telematics and Informatics, 51, Article 101416.","liga":"","aporta":"","ancla":4,"pasa":""},{"etq":"Artículo · las dos","ref":"Wu, T., Jiang, N., Sharif, S. P., et al. (2025). Explaining subscription intention for video streaming platforms in China: Integrating the UTAUT2 model, perceived value theory, and SOR theory. PLOS ONE, 20(5), e0322860.","liga":"","aporta":"","ancla":4,"pasa":""}]},"corta":false,"l10":"https://negociosinternacionales.fca.unam.mx/mod/forum/discuss.php?d=769#p958","l17":"https://negociosinternacionales.fca.unam.mx/mod/forum/discuss.php?d=817#p1006","c10":"10 nov · 18:23","c17":"17 nov · 18:41","pdf":""},{"id":"wachi","nombre":"WachiConductores","tema":"Quién se queda con el valor en la cadena de TSMC en Asia-Pacífico","ind":false,"m":[{"n":"Juan Carlos Cantu Morales","r":""},{"n":"Hugo Otilio Delgadillo Rios","r":""},{"n":"Marco Antonio Fernandez Martinez","r":""},{"n":"Axel Garcia Hernandez","r":""},{"n":"Mariana Garcia Torres Guerrero","r":""},{"n":"Jesus Rodrigo Lozano Yañez","r":""},{"n":"Josue Vidal Parra Cruz","r":""},{"n":"Mauricio Santiago Quintanar","r":""},{"n":"Aaron Luciano Zavala Rodriguez","r":""}],"p":["¿Con qué van a medir el valor: valor agregado, inversión, empleo especializado o proveedores locales? Si solo pudieran usar uno, ¿cuál?","El 10 de noviembre sospechaban un reparto desigual, con más para las economías especializadas. ¿Lo siguen sosteniendo después de leer?","El texto de Gereffi es de 2002 y trata de la cadena del vestido. ¿Qué les sirve de ahí para hablar de chips, y en qué chocaría con Yeung o con Miller?"],"a":{"innov":"Semiconductores","sector":"2610 Fabricación de Componentes y Tableros electronicos","recorte":"Dónde: APAC · Cuándo: 2020-2026 · Quiénes: Taiwan Semiconductor Manufacturing Company, proveedores de materiales y equipos,","clave":"2020–2026, APAC, con énfasis en Taiwán y en los vínculos de su cadena de suministro regional.","preg":"¿Qué cambios presenta la distribución del valor económico asociado a la cadena de suministro de TSMC entre las economías de APAC durante 2020–2026?","hip":"Creemos que, entre 2020 y 2026, los beneficios de la cadena de suministro de TSMC se distribuyeron de forma desigual entre las economías de APAC.\nLas economías con actividades más especializadas podrían haber captado más valor que aquellas enfocadas en ensamblaje y prueba.","cambio":"Cambiariamos solo si los datos comparables mostraran que las economías participantes recibieron beneficios similares en valor agregado, inversión, empleo especializado y participación de proveedores locale","buscar":"Cifras del gobierno de Taiwan (propietario de la TSMC)\nSitios de Consultores Externos dentro de la region\nEstadísticas: comercio e inversión.\nFuentes empresariales reportes de TSMC y sus proveedores.\nFuentes oficiales datos de los países de APAC.\nEstudios especializados  informes de organismos como la OCDE.\nEnfoque de análisis: comparar la distribución del valor por actividad y territorio, considerando la especialización de las economías y la concentración de insumos críticos en una cadena de suministro global.","reglas":"Les interesa a todos; Las fuentes se pueden conseguir; Las fuentes se pueden leer; Saben hacer lo que pide","pruebas":"Se reconoce de qué hablamos; Dice algo que no se sabe ya; Le sirve a una empresa del sector; Sabemos qué dato nos haría cambiar de idea"},"b":{"preg":"¿Qué cambios presenta la distribución del valor económico asociado a la cadena de suministro de TSMC entre las economías de APAC durante 2020–2026?","subs":[],"hip":"","claves":"","sabe":"","disc":"","falta":"","fuentes":[{"etq":"Henry Wai-chung Yeung","ref":"","liga":"https://www.tandfonline.com/doi/full/10.1080/21681376.2025.2600174#abstract","aporta":"Referente principal en redes globales de producción (GPN) en Asia Oriental. Ha publicado análisis empíricos recientes sobre la captura de valor, la geografía económica de la fundición de semiconductores y el posicionamiento de Taiwán y Corea del Sur en la cadena de valor.","ancla":null,"pasa":""},{"etq":"Gary Gereffi","ref":"The international competitiveness of Asian economies in the apparel commodity chain Gary Gereffi Asian Development Bank Economics Working Paper Series, 2002","liga":"https://scholar.google.com/scholar?hl=es&as_sdt=0,5&q=gary+gereffi+apac#d=gs_qabs&t=1794960898346&u=%23p%3Dw0I9zskS_7cJ","aporta":"Coautor de los marcos de referencia de cadenas globales de valor aplicados al ecosistema de semiconductores y la distribución del valor añadido entre economías líderes y emergentes en el periodo post-2020.","ancla":null,"pasa":""},{"etq":"Seamus Grimes","ref":"La creciente participación de China en la cadena de valor global de las TIC: un análisis a nivel empresarial.","liga":"https://scholar.google.com/scholar?hl=es&as_sdt=0%2C5&q=Seamus+grimes&btnG=#d=gs_qabs&t=1794960799148&u=%23p%3DjsUN0jv_VAQJ","aporta":"Investigador centrado en la interdependencia asimétrica, la distribución del valor agregado y el posicionamiento de China, Taiwán y Asia Oriental dentro de las cadenas globales de valor de semiconductores.","ancla":null,"pasa":""},{"etq":"Yutao Sun","ref":"La creciente participación de China en la cadena de valor global de las TIC: un análisis a nivel empresarial.","liga":"https://scholar.google.com/scholar?start=30&q=yutao+sun&hl=es&as_sdt=0,5#d=gs_qabs&t=1794960655095&u=%23p%3DxfXJtWN31AQJ","aporta":"Coautor (junto con Grimes y otros especialistas) de estudios sobre gobernanza, distribución del valor y reconfiguración geopolítica de la cadena de suministro de semiconductores en Asia-Pacífico.","ancla":null,"pasa":""},{"etq":"Chris Miller","ref":"Global chip war for strategic semiconductors Nature Reviews Electrical Engineering 1 (1), 2-3, 2024","liga":"https://scholar.google.com/scholar?hl=es&as_sdt=0%2C5&q=Chris+Miller+apac&oq=#d=gs_qabs&t=1794960599721&u=%23p%3D42FoFdcOu2QJ","aporta":"Especialista en la historia económica y geopolítica de la industria de los microchips, cuyo trabajo en este periodo analiza el reparto de capacidades, cuellos de botella y flujos de valor entre Estados Unidos, Taiwán, Japón y Corea del Sur.","ancla":null,"pasa":""}]},"corta":false,"l10":"https://negociosinternacionales.fca.unam.mx/mod/forum/discuss.php?d=763#p952","l17":"https://negociosinternacionales.fca.unam.mx/mod/forum/discuss.php?d=811#p1000","c10":"10 nov · 18:11","c17":"17 nov · 18:24","pdf":""},{"id":"kamikaze","nombre":"Kamikaze","tema":"Las fintech de pago (IFPE) frente a la banca en el SPEI","ind":false,"m":[{"n":"Ramses Alberto Becerril Betancourt","r":""},{"n":"Michel Henestrosa Garcia","r":""},{"n":"Ximena Manzano Medrano","r":""},{"n":"Miranda Reyes Perez","r":""},{"n":"Joshua Joshimar Rodriguez Vazquez","r":""},{"n":"Yani Mariana Velazquez Navarrete","r":""}],"p":["Su hipótesis nombra a STP, Mercado Pago, Spin by OXXO y NVIO. ¿En qué dato de Banxico o de la CNBV se va a ver que ellos concentran el volumen?","Su recorte empieza en 2018, el año de la Ley Fintech. ¿Cuánto del cambio viene de la ley y cuánto de la tecnología?","En su mapa discuten con García-Cañedo y sus coautores, que no están en la lista. ¿Cuál es esa referencia, y qué otra fuente les falta?"],"a":{"innov":"SPEI Tech","sector":"Banca 6499","recorte":"Dónde: México · Cuándo: 2018-2025","clave":"Cuándo decimos SPEI nos referimos a las instituciones de fondos de pago electrónico, reguladas y autorizadas, bajo la rama CIIU 6499; excluyendo las instituciones de financiamiento colectivo y banca tradicional múltiple, además de los criptoactivos.","preg":"¿Cuál ha sido el papel de las Fintechs en evolución de las transferencias digitales a través del SPEI en México durante el periodo 2018- 2025?","hip":"Entre 2000 18:02 1025. Las Fintech de pago dejaron de ser meros intermediarios secundarios para convertirse en los principales catalizadores del volumen y la democratización del SPEI en México masificando las transferencias digitales de menor monto (micro pagos) entre la población antes no bancarizada.","cambio":"Si la evidencia muestra que la banca tradicional sigue explicando el 80% del volumen transacciónal Total, o que las Fintech en sí mismas, sean consideradas un estímulo competitivo y que su impacto no sea ese sino haber forzado a los grandes bancos a actualizarse. Esta hipótesis, pierde fuerza.","buscar":"1. Banxico\n2.CNBV\n3. INEGI\n4. CONDUSEF","reglas":"Les interesa a todos; Las fuentes se pueden conseguir; Las fuentes se pueden leer; Saben hacer lo que pide","pruebas":"Se reconoce de qué hablamos; Dice algo que no se sabe ya; Le sirve a una empresa del sector; Sabemos qué dato nos haría cambiar de idea"},"b":{"preg":"¿Cómo evolucionó la participación de las Instituciones de Fondos de Pago Electrónico (IFPE) autorizadas en las transferencias mediante SPEI en México entre 2018 y 2025, en comparación con la banca múltiple?","subs":["¿Cuáles fueron las principales IFPE autorizadas que participaron en los servicios de transferencias mediante SPEI durante 2018–2025 y cómo evolucionó su participación?","¿Qué factores han impulsado o limitado la participación de las fintech frente a los bancos en las transferencias electrónicas en México entre 2018 y 2025?"],"hip":"Entre 2018 y 2025, la participación de las IFPE autorizadas en el SPEI pasó de una etapa inicial de dependencia operativa hacia una consolidación liderada por un grupo reducido de actores clave —principalmente STP (Sistema de Transferencias y Pagos), Mercado Pago, Spin by OXXO y NVIO Pagos—, los cuales concentraron la mayor parte del volumen transaccional del sector no bancario gracias a su infraestructura tecnológica y alianzas comerciales masivas.","claves":"Tecnología Financiera (Fintech) · Sistema de Pagos Electrónicos Interbancarios (SPEI) · Instituciones de Fondos de Pago Electrónico (IFPE) · Transferencias digitales / Pagos electrónicos","sabe":"Las fuentes coinciden en que la tecnología ha transformado los servicios financieros en México, facilitando los pagos electrónicos y creando nuevas oportunidades de acceso, pero también haciendo necesaria una regulación que brinde seguridad y confianza a los usuarios.","disc":"Mientras Guerrero destaca la importancia de proteger a los usuarios frente a los riesgos de las Fintech, García-Cañedo y sus coautores plantean que la regulación también puede convertirse en una barrera para la apertura de nuevas empresas. Por su parte, Juárez Torres y sus coautoras muestran la importancia de desarrollar sistemas de pago cada vez más eficientes.","falta":"Falta analizar cómo lograr un equilibrio entre innovación financiera, regulación y protección al usuario, sin limitar la competencia ni el crecimiento de las empresas tecnológicas. También es importante considerar los retos de seguridad, inclusión financiera y modernización de la infraestructura de pagos.","fuentes":[{"etq":"Artículo · caso · BIDI UNAM","ref":"Torres, M. J., de León, C. I. U. P., & Salazar, P. L. R. Dos décadas del Sistema de Pagos Electrónicos Interbancarios del Banco de México. Problemas del Desarrollo. Revista Latinoamericana de Economía, 57(Especial), 187-219.","liga":"","aporta":"https://doi.org/10.22201/iiec.20078951e.2026.e.70412","ancla":2,"pasa":"Existe; La abrimos"},{"etq":"Artículo · caso · Buscador académico","ref":"Juárez Torres, M., Urgel Ponce de León, C. I., & Rojas Salazar, P. L. (2026). Dos décadas del Sistema de Pagos Electrónicos Interbancarios del Banco de México. Problemas del Desarrollo. Revista Latinoamericana de Economía, 57(Número especial), 187–219.","liga":"https://doi.org/10.22201/iiec.20078951e.2026.e.70412y","aporta":"Origen y evolución del spei","ancla":2,"pasa":"Existe; La abrimos"},{"etq":"Artículo · caso · BIDI UNAM","ref":"Guerrero, M. P. (2018). Comentarios a la ley para regular las instituciones de tecnología financiera. Revista de la Facultad de Derecho de México, 68(271), 959-964.","liga":"10.22201/fder.24488933e.2018.271.65369","aporta":"Regulaciones","ancla":4,"pasa":"Existe; La abrimos; Dice lo que creemos; Le sirve a la pregunta"}]},"corta":false,"l10":"https://negociosinternacionales.fca.unam.mx/mod/forum/discuss.php?d=764#p953","l17":"https://negociosinternacionales.fca.unam.mx/mod/forum/discuss.php?d=812#p1001","c10":"10 nov · 18:11","c17":"17 nov · 18:26","pdf":""},{"id":"smiles","nombre":"S’Miles","tema":"Digitalización y automatización en el puerto de Manzanillo","ind":false,"m":[{"n":"Sebastian Isay Arroyo Cueto","r":""},{"n":"Cassandra Suzette Dominguez Sanchez","r":""},{"n":"Luna Duran Peña","r":""},{"n":"Mariana Gabriela Garcia Soberanes","r":""},{"n":"Ana Sofia Hernandez Milan","r":""},{"n":"Hannia Valentina Hernandez Portilla","r":""},{"n":"Odary Ameyalli Magallan Perafan","r":""}],"p":["¿De dónde van a sacar los tiempos de espera y los costos de Manzanillo, antes y después de digitalizar?","Una de sus fuentes explica la saturación por el tipo de carga. Si tiene razón, ¿qué le pasa a su hipótesis?","Dos de sus tres fuentes son de 2012 y 2015, y su recorte va de 2020 a 2026. ¿Qué fuente reciente les hace falta?"],"a":{"innov":"Innovación del transporte","sector":"CIIU 5229 – Otras actividades de apoyo al transporte.","recorte":"Dónde: Puerto de Manzanillo · Cuándo: 2020-2026 · Quiénes: Empresas navieras, ferroviarias y de transporte terrestre","clave":"Cuando hablamos de innovación en la integración del transporte nos referimos a la implementación de tecnologías digitales, sistemas de coordinación logística y herramientas de automatización para mejorar la eficiencia, reducir tiempos y costos operativos y optimizar el traslado de mercancías.\nDejamos fuera la innovación en el diseño de buques, los combustibles alternativos y la distribución de última milla al consumidor final.","preg":"¿De qué manera la implementación de innovaciones tecnológicas en la integración del transporte marítimo, ferroviario y terrestre ha contribuido a mejorar la eficiencia logística y reducir los tiempos y costos operativos en el puerto de Manzanillo, México, durante el periodo 2020-2026?","hip":"Creemos que la implementación de innovaciones tecnológicas, como plataformas digitales de gestión logística, sistemas de monitoreo de mercancías y herramientas de automatización, ha permitido mejorar la coordinación entre los distintos medios de transporte, agilizar el movimiento de mercancías y reducir los tiempos de espera y costos operativos. Esto podría fortalecer la competitividad del puerto de Manzanillo y facilitar las operaciones de comercio exterior.","cambio":"Si encontramos que la implementación de estas tecnologías no ha generado mejoras medibles en los tiempos de traslado, costos operativos o coordinación logística, o que los problemas de infraestructura y conectividad siguen limitando la integración entre los medios de transporte, tendríamos que reconsiderar nuestra hipótesis.","buscar":"Datos oficiales:\nEstadísticas de movimiento de carga y operaciones del puerto de Manzanillo (ASIPONA).\nInformación sobre infraestructura portuaria y ferroviaria de la Secretaría de Marina (SEMAR) y la Secretaría de Infraestructura, Comunicaciones y Transportes (SICT).\nEstadísticas de comercio exterior y transporte de INEGI.\nInformes de la UNCTAD sobre transporte marítimo internacional.\nLo que dicen los actores:\nEmpresas navieras y operadores portuarios.\nEmpresas ferroviarias y transportistas terrestres.\nEmpresas de logística y agentes de carga (freight forwarders).\nLo que vamos a observar:\nImplementación de tecnologías digitales y sistemas de automatización.\nCoordinación entre transporte marítimo, ferroviario y terrestre.\nTiempos de traslado y espera de mercancías.\nCostos operativos y eficiencia logística.","reglas":"Les interesa a todos; Las fuentes se pueden conseguir; Las fuentes se pueden leer; Saben hacer lo que pide","pruebas":"Se reconoce de qué hablamos; Dice algo que no se sabe ya; Le sirve a una empresa del sector; Sabemos qué dato nos haría cambiar de idea"},"b":{"preg":"¿En qué medida la digitalización y automatización intermodal redujeron los tiempos de espera y costos operativos en el Puerto de Manzanillo (2020-2026)?","subs":["¿Cómo agilizaron los Sistemas de Comunidad Portuaria (PCS) y las citas electrónicas la coordinación entre navieras, ferroviarias y autotransportistas?","¿Qué impacto tuvieron las garitas automatizadas (OCR/RFID), los sistemas TOS y el intercambio EDI en los tiempos de despacho y costos operativos, y en qué grado los limitó la infraestructura física?"],"hip":"Creemos que la implementación de innovaciones tecnológicas, como plataformas digitales de gestión logística, sistemas de monitoreo de mercancías y herramientas de automatización, ha permitido mejorar la coordinación entre los distintos medios de transporte, agilizar el movimiento de mercancías y reducir los tiempos de espera y costos operativos. Esto podría fortalecer la competitividad del puerto de Manzanillo y facilitar las operaciones de comercio exterior.","claves":"Puerto/ Transporte / Logística / Monitoreo / Automatización / Innovación / Eficiencia / Smart ports / Port digitalization","sabe":"Las fuentes coinciden en que la competitividad de un puerto ya no depende solo de sus muelles, sino de qué tan bien se conecta con el transporte terrestre (hinterland) para operar bajo esquemas logísticos de alta velocidad y \"justo a tiempo\" (just-in-time). Los tres textos parten de un diagnóstico compartido: el crecimiento acelerado del comercio global exige una integración fluida entre el tramo marítimo y el terrestre (carretero y ferroviario). Asimismo, concuerdan en que el eslabón más débil, y donde se generan los mayores cuellos de botella, tiempos de espera y sobrecostos, ocurre en esa transición modal hacia tierra firme.","disc":"Unos sostienen que la clave está en digitalizar y sincronizar los procesos mediante sistemas inteligentes de transporte (Febré & Pérez Salas, 2012); otros, que el desempeño responde a la estructura geopolítica y el rendimiento ferroviario de los corredores globales (Martner & Pérez, 2015); y otros demuestran que la saturación en Manzanillo proviene de picos operativos generados por tipos de carga específicos, como vacíos y minerales (Rodríguez Meza & Mendoza Zaragoza, 2025).","falta":"Mientras los estudios tecnológicos son generales o antiguos y los análisis recientes de Manzanillo se enfocan solo en clasificar la carga, falta evaluar el impacto real de las herramientas digitales actuales en su operación. Tu trabajo cubre ese vacío al analizar cómo las plataformas de gestión, monitoreo y automatización reducen los tiempos de espera y coordinan el transporte en Manzanillo hoy.","fuentes":[{"etq":"Artículo · las dos · Buscador académico","ref":"Rodríguez Meza , S., & Mendoza Zaragoza , N. E. (2025). Congestión vial en el puerto de Manzanillo: El Rol Estratégico del Tipo de Carga en la Logística Terrestre (2022–2024). Estudios Y Perspectivas Revista Científica Y Académica , 5(2), 1326–1343.","liga":"https://doi.org/10.61384/r.c.a..v5i2.1210","aporta":"Respuesta intermedia para nuestra pregunta de investigación","ancla":3,"pasa":"Existe; Dice lo que creemos; Le sirve a la pregunta"},{"etq":"Informe · concepto · Organismo","ref":"Febré, G., & Pérez Salas, G. (2012). Sistemas inteligentes de transporte en la logística portuaria latinoamericana. Boletín FAL: Facilitación del Transporte y el Comercio en América Latina y el Caribe, (305), 1–8. Comisión Económica para América Latina y el Caribe (CEPAL). https://repositorio.cepal.org/server/api/core/bitstreams/e2842023-85da-40c5-bebc-9c9d2144ce4f/content","liga":"","aporta":"Datos relacionados con el puerto de manzanillo","ancla":4,"pasa":"Existe; La abrimos; Dice lo que creemos; Le sirve a la pregunta"},{"etq":"Artículo · caso · BIDI UNAM","ref":"Martner, C., & Pérez, J. A. (2015). Corredores multimodales internacionales articulados por los puertos mexicanos: Límites y posibilidades. Ciencia y Mar, 23(55), 29–50. https://biblat.unam.mx/hevila/Cienciaymar/2015/no55/3.pdf","liga":"","aporta":"Habla del concepto general que es la base para nuestra pregunta de investigación, y contiene datos duros","ancla":4,"pasa":"Existe; La abrimos; Dice lo que creemos; Le sirve a la pregunta"}]},"corta":false,"l10":"https://negociosinternacionales.fca.unam.mx/mod/forum/discuss.php?d=760#p949","l17":"https://negociosinternacionales.fca.unam.mx/mod/forum/discuss.php?d=813#p1002","c10":"10 nov · 17:50","c17":"17 nov · 18:29","pdf":""},{"id":"senslife","nombre":"Senslife","tema":"Robots, productividad y empleo en las autopartes de Coahuila, Nuevo León y Guanajuato","ind":false,"m":[{"n":"Frida Daniela Elguea Zaldivar","r":"Relatoría"},{"n":"Ameyali Gonzalez Monroy","r":"Datos"},{"n":"Erick Grajeda Peralta","r":"Coordinación"},{"n":"Pablo Caleb Montiel de Leon","r":"Evidencia"},{"n":"Jessica Vianey Valdivia Perez","r":"Datos"},{"n":"Ian Fadel Vega Valenzuela","r":"Contraargumento"}],"p":["Acemoglu y Restrepo van contra su hipótesis. ¿Qué tendrían que ver en los datos del INEGI para darles la razón?","Los robots y el nearshoring llegaron al mismo tiempo. ¿Cómo van a separar el efecto de uno y del otro?","Su mensaje en el foro se cortó en la fuente 6. ¿Qué dice su mapa: qué se sabe, en qué discuten, qué falta?"],"a":{"innov":"robots industriales y colaborativos en la línea de producción","sector":"2930 · Fabricación de partes, piezas y accesorios para vehículos automotores","recorte":"Dónde: Coahuila, Nuevo León y Guanajuato · Cuándo: 2018–2025 · Quiénes: las empresas de fabricación de autopartes de los tres estados (SCIAN 3363, el eq","clave":"nos referimos a una máquina reprogramable que mueve piezas o herramientas en tres o más ejes, según la definición de la norma ISO 8373 que usa la Federación Internacional de Robótica. Incluimos los robots colaborativos, que trabajan junto a las personas. Dejamos fuera las máquinas de control numérico, las bandas transportadoras y la automatización por software.","preg":"Entre 2018 y 2025, mientras aumentaba la instalación de robots en la industria automotriz mexicana, ¿la fabricación de autopartes en Coahuila, Nuevo León y Guanajuato produjo más por cada trabajador sin reducir su empleo?","hip":"Creemos que la producción por trabajador creció más rápido que el empleo, pero que el empleo no bajó, porque los robots llegaron junto con inversión nueva y más producción","cambio":"Si encontramos que el personal ocupado en autopartes bajó en esos estados entre 2019 y 2025 mientras la producción seguía creciendo, estábamos equivocados","buscar":"Datos oficiales: la Encuesta Mensual de la Industria Manufacturera del INEGI (EMIM: personal ocupado, horas trabajadas, producción y remuneraciones) y los Censos Económicos 2019 y 2024 del INEGI (maquinaria y equipo, personal ocupado por estado).\nLo que dicen los actores: los comunicados públicos de la Federación Internacional de Robótica sobre México, la Industria Nacional de Autopartes (INA) y los anuncios de automatización de las empresas y de los gobiernos estatales.\nLo que vamos a observar: una tabla por año y por estado que cruce producción, empleo y producción por trabajador, armada siempre con las mismas variables.","reglas":"Les interesa a todos; Las fuentes se pueden conseguir; Las fuentes se pueden leer","pruebas":"Se reconoce de qué hablamos; Dice algo que no se sabe ya; Le sirve a una empresa del sector; Sabemos qué dato nos haría cambiar de idea"},"b":{"preg":"Entre 2018 y 2025, mientras aumentaba la instalación de robots industriales en la industria automotriz mexicana, ¿la fabricación de autopartes (SCIAN 3363) en Coahuila, Nuevo León y Guanajuato aumentó su producción por persona ocupada sin reducir el número de personas ocupadas?","subs":["¿Cómo cambiaron, año por año, el personal ocupado y el valor de la producción de autopartes en cada uno de los tres estados entre 2018 y 2025, según el INEGI?","¿Cuántos robots industriales se instalaron en la industria automotriz mexicana en esos años, y qué empresas de autopartes de los tres estados anunciaron proyectos de automatización con robots?"],"hip":"Creemos que la producción por persona ocupada creció más rápido que el empleo, pero que el empleo no bajó, porque los robots llegaron junto con inversión nueva y más producción por la relocalización (nearshoring).","claves":"Robots industriales — Industrial robots. · Robots colaborativos — Collaborative robots (cobots). · Automatización y empleo — Automation and employment. · Productividad laboral — Labor productivity. · Industria de autopartes — Auto parts industry. · Industria automotriz en México — Mexican automotive industry. · Cambio tecnológico — Technological change. · Industria 4.0 — Industry 4.0.","sabe":"","disc":"","falta":"","fuentes":[{"etq":"Artículo · concepto · BIDI UNAM","ref":"Acemoglu, D. y Restrepo, P. (2020). Robots and jobs: Evidence from US labor markets. Journal of Political Economy, 128(6), 2188–2244. https://doi.org/10.1086/705716","liga":"https://dspace.mit.edu/handle/1721.1/130324","aporta":"Es el estudio más citado en contra de nuestra hipótesis. En Estados Unidos, un robot más por cada mil trabajadores redujo la razón empleo-población en 0.2 puntos porcentuales y los salarios en 0.42%.","ancla":1,"pasa":"Existe"},{"etq":"Artículo · concepto · Buscador académico","ref":"Graetz, G. y Michaels, G. (2018). Robots at work. The Review of Economics and Statistics, 100(5), 753–768. https://doi.org/10.1162/rest_a_00754","liga":"https://eprints.lse.ac.uk/87218/","aporta":"Con datos de 17 países entre 1993 y 2007, encuentra que los robots aumentaron cerca de 0.37 puntos porcentuales el crecimiento anual de la productividad laboral y no redujeron de forma significativa el empleo total, aunque sí la participación de los trabajadores menos calificados.","ancla":1,"pasa":"Existe"},{"etq":"Artículo · caso y concepto · Buscador académico","ref":"Minian, I. y Martínez Monroy, Á. (2018). El impacto de las nuevas tecnologías en el empleo en México. Problemas del Desarrollo, 49(195), 27–53. https://doi.org/10.22201/iiec.20078951e.2018.195.64001","liga":"https://www.redalyc.org/journal/118/11858906002/11858906002.pdf","aporta":"Estima que 64.5% de los empleos manufactureros de México está en riesgo de automatizarse y que los trabajadores menos calificados son los más vulnerables. Mide lo que podría automatizarse, no lo que pasó; nuestro trabajo revisa lo que sí pasó.","ancla":1,"pasa":"Existe"},{"etq":"Capítulo de libro · caso · Organismo","ref":"Carrillo, J., Martínez Martínez, A., López Millán, O. y Díaz Muro, M. (2024). ¿Cuánto impacta la automatización en el empleo automotriz? En A. Covarrubias V., J. Carrillo y C. Ruiz Durán (Coords.), La IAM en la transición: Entre las nuevas movilidades, el T-MEC, la trampa del ingreso medio y el nearshoring (pp. 247–273). Fundación Friedrich Ebert en México.","liga":"https://collections.fes.de/download/pdf/1885862.pdf","aporta":"Estudia las plantas de Toyota en Guanajuato y Ford en Hermosillo. En ninguna de las dos la nueva tecnología redujo el empleo; en Toyota los robots pasaron de 127 a 347 y el personal de 2,233 a 2,717 entre 2021 y 2023. Advierte que automatizar puede significar contratar menos en lugar de despedir. Estudia armadoras, no autopartes: ahí entra nuestro trabajo.","ancla":1,"pasa":"Existe"},{"etq":"Documento de trabajo · caso y concepto · Organismo","ref":"Artuc, E., Christiaensen, L. y Winkler, H. (2019). Does automation in rich countries hurt developing ones? Evidence from the U.S. and Mexico (Policy Research Working Paper No. 8741). Banco Mundial. https://doi.org/10.1596/1813-9450-8741","liga":"https://openknowledge.worldbank.org/entities/publication/da7d960d-d74a-5646-90ef-a4529a8d0be6","aporta":"Con datos de 2004 a 2014, la automatización en Estados Unidos redujo el crecimiento de las exportaciones por trabajador de México, pero no el empleo manufacturero asalariado en total: lo bajó donde las ocupaciones eran más automatizables y lo subió en otras zonas. Es la conexión con los negocios internacionales.","ancla":1,"pasa":"Existe"},{"etq":"Datos oficiales · caso · Organismo","ref":"Instituto Nacional de Estadística y Geografía. (s. f.). Encuesta Mensual de la Industria Manufacturera (EMIM), serie 2018 [Conjunto de datos]. Recuperado el 17 de noviembre de 2026 de https://www.inegi.org.mx/app/tabulados/pxwebv2/pxweb/es/EMIM/EMIM/EMIM_NACIONAL_0.px/","liga":"https://www.inegi.org.mx/app/tabulados/pxwebv2/pxweb/es/EMIM/EMIM/EMIM_NACIONAL_0.px/","aporta":"Ofrece el personal ocupado, las horas","ancla":1,"pasa":"Existe"}]},"corta":true,"l10":"https://negociosinternacionales.fca.unam.mx/mod/forum/discuss.php?d=768#p957","l17":"https://negociosinternacionales.fca.unam.mx/mod/forum/discuss.php?d=820#p1009","c10":"10 nov · 18:18","c17":"17 nov · 19:53","pdf":""},{"id":"torres","nombre":"Juan José Torres Navarrete","tema":"Fletes y geopolítica en las exportaciones de mineral de hierro","ind":true,"m":[{"n":"Juan Jose Torres Navarrete","r":""}],"p":["Tu ficha dice 2021–2026 y Asia-Pacífico, pero la pregunta no. ¿Qué países y qué años vas a estudiar?","Tu hipótesis es el costo del transporte. ¿Contra qué lo vas a comparar para saber que pesa más que la geopolítica?","Dos de tus cuatro fuentes son de Gereffi. ¿Qué te explican del mineral de hierro las cadenas globales de valor?"],"a":{"innov":"Explotación de Minas y Canteras","sector":"Clase 0710: Extracción de minerales de hierrro","recorte":"Dónde: Mercado Mundial · Cuándo: 2021 - 2026 · Quiénes: Plantas y mercado de Asia - Pacifico, potencias en la industria.","clave":"Sectores y localidades clave de extracción de minerales y principales vías de comercio.","preg":"¿Cuáles son los principales factores logísticos y geopolíticos que determinan los flujos de exportación de mineral de hierro desde los centros de extracción clave?","hip":"El principal factor son los costos de transporte","cambio":"Si encuentro que existen datos que difieren mucho de los costos de transporte, cambiaría la hipotesis","buscar":"Servicio Geológico de los Estados Unidos (USGS)\nAsociación Mundial del Acero (worldsteel)\nDepartamento de Industria, Ciencia y Recursos de Australia\nBanco Mundial (Mercado de Commodities","reglas":"","pruebas":""},"b":{"preg":"¿Cuáles son los principales factores logísticos y geopolíticos que determinan los flujos de exportación de mineral de hierro desde los centros de extracción clave?","subs":[],"hip":"El principal factor son los costos de transporte","claves":"exportaciones de mineral de hierro · iron ore exports · comercio marítimo · seaborne trade · costos de flete · freight costs · geopolítica del comercio · trade geopolitics · cadenas globales de valor · global value chains","sabe":"El costo de los fletes marítimos tienen gran influencia para encontrar la respuesta a la pregunta","disc":"Unos sostienen que el costo del flete y del combustible define la competitividad de cada ruta exportadora, y otros que pesan más la concentración del mercado y las políticas comerciales","falta":"Ninguna de las fuentes compara todavía cuánto pesa el flete frente a los factores geopolíticos para explicar los flujos de exportación de Asia-Pacífico","fuentes":[{"etq":"Artículo · concepto · Bibliografía de otro texto","ref":"Gereffi, Humphrey y Sturgeon (2005), \"The governance of global value chains\", Review of International Political Economy, 12(1), 78–104. DOI: 10.1080/09692290500049805.","liga":"Food and Agriculture Organization https://share.google/bT1VwYyNudo8lhs5A","aporta":"Concepto","ancla":5,"pasa":"Existe; La abrimos; Dice lo que creemos; Sabemos quién habla; Le sirve a la pregunta"},{"etq":"Artículo · caso · Sugerida por un asistente de IA","ref":"Gereffi, G. (1999). A commodity chains framework for analyzing global industries [Manuscrito no publicado]. Duke University. URL","liga":"https://eco.ieu.edu.tr/wp-content/Gereffi_CommodityChains99.pdf","aporta":"Conceptos","ancla":5,"pasa":"Existe; La abrimos; Dice lo que creemos; Sabemos quién habla; Le sirve a la pregunta"},{"etq":"Informe · las dos · Sugerida por un asistente de IA","ref":"Liu, Zhao, Wang y Liu (2025), \"Research on the supply risk propagation in the global iron ore trade network\", Frontiers in Earth Science","liga":"https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2025.1520813/full","aporta":"","ancla":5,"pasa":"Existe; La abrimos; Dice lo que creemos; Sabemos quién habla; Le sirve a la pregunta"},{"etq":"Prensa · caso · Prensa","ref":"SteelOrbis/BigMint (2026), \"Global iron ore and pellet exports show mixed trends in H1 FY26\".","liga":"https://www.steelorbis.com/steel-news/latest-news/global-iron-ore-pellet-exports-show-mixed-trends-in-h1-fy26-amid-increased-supplies-1463596.htm","aporta":"","ancla":5,"pasa":"Existe; La abrimos; Dice lo que creemos; Sabemos quién habla; Le sirve a la pregunta"}]},"corta":false,"l10":"https://negociosinternacionales.fca.unam.mx/mod/forum/discuss.php?d=766#p955","l17":"https://negociosinternacionales.fca.unam.mx/mod/forum/discuss.php?d=815#p1004","c10":"10 nov · 18:11","c17":"17 nov · 18:30","pdf":""},{"id":"bellozantes","nombre":"Bellozantes","tema":"RFID y nanotecnología textil en Inditex","ind":false,"m":[{"n":"Lucila Andrade Canizalez","r":"Relatoría"},{"n":"Luis Omar Barcena Romero","r":"Relatoría"},{"n":"Mariana Alessandra Belmont Sanchez","r":"Evidencia"},{"n":"Uriel Garcia Fonseca","r":"Coordinación"},{"n":"Karla Alejandra Neri Murillo","r":"Datos"},{"n":"Rodrigo Perez Martinez","r":"Evidencia"},{"n":"Jose Emiliano Rodriguez Lopez","r":"Contraargumento"},{"n":"Angel Jared Rosas Ortiz","r":"Datos"}],"p":["Cuando dicen nanotecnología, ¿hablan de los chips en la ropa o de las nanofibras? Su pregunta dice lo primero y tres de sus fuentes, lo segundo.","¿Dónde van a encontrar a Inditex? ¿Qué dato de la empresa necesitan para hablar de beneficio económico?","Cobro, seguridad, inventario, sustentabilidad: ¿con cuál se quedan y con qué cifra lo van a medir?"],"a":{"innov":"Nanotecnología","sector":"1311 - Preparación e hilaturas de fibras textiles","recorte":"Dónde: CDMX · Cuándo: 2024-2026 · Quiénes: Sector textil","clave":"Cuando decimos nanotecnología, nos referimos a pequeños chips que se colocan en los hilos de la ropa para su identificación","preg":"¿Cómo es que la adopción nanotecnologica en la fabricación de textiles benefició económicamente a Inditex en sus procesos de cobro y protocolos de seguridad en sus tiendas?","hip":"Sospechamos que aunque es una tecnología que ya lleva más de una década existiendo, Inditex encontró una forma de optimización de costos apenas empezaron a adaptarla","cambio":"Si encontramos evidencia de que no es rentable para Inditex, posteriormente podrían dejar de usar esta innovación","buscar":"Medios confiables de tecnología\nForos de textiles\nDocumentos públicos por parte de empresas\nReportes confiables que respalden el tema central","reglas":"Les interesa a todos; Las fuentes se pueden conseguir; Las fuentes se pueden leer; Saben hacer lo que pide","pruebas":"Se reconoce de qué hablamos; Dice algo que no se sabe ya; Le sirve a una empresa del sector; Sabemos qué dato nos haría cambiar de idea"},"b":{"preg":"¿Cómo es que la adopción nanotecnologica en la fabricación de textiles benefició económicamente a Inditex en sus procesos de cobro y protocolos de seguridad en sus tiendas?","subs":["¿En qué medida la adopción de tecnologías sostenibles en la fabricación textil, como los acabados nanotecnológicos que reducen el consumo de agua, energía y químicos, ha generado ahorros de costos y mejorado la rentabilidad de Inditex frente a sus metas de sustentabilidad?"],"hip":"Sospechamos que aunque es una tecnología que ya lleva más de una década existiendo, Inditex encontró una forma de optimización de costos apenas empezaron a adaptarla","claves":"Nanofibras/Nanofibers , Acabados Funcionales/Functional Finishes, Nanoparticulas/Nanoparticles, Electrospinning, Textil Nanocomposites.","sabe":"Las fuentes coinciden en que la integración de tecnologías avanzadas y materiales biodegradables en la industria textil y minorista (como las etiquetas RFID ecológicas y los nanocompuestos poliméricos) reduce significativamente el impacto ambiental y la huella de carbono, al mismo tiempo que optimiza el rendimiento técnico, la trazabilidad y la eficiencia a lo largo de toda la cadena de suministro hasta el consumidor final.","disc":"Unos sostienen que el enfoque principal debe estar en el desarrollo de materiales nanocompuestos y polímeros biodegradables a nivel de fibra para dotar a los textiles técnicos de nuevas propiedades fisicoquímicas y multifuncionalidad; otros, que la innovación debe centrarse en soluciones de etiquetado inteligente sustentable (como RFID y NFC reciclables o libres de plástico) para garantizar la trazabilidad, evitar pérdidas de inventario y asegurar la autenticación en tienda.","falta":"Nadie ha revisado todavía cómo la convergencia específica entre los acabados nanotecnológicos sostenibles en la fabricación textil y los sistemas inteligentes de identificación (RFID) impacta directamente en la rentabilidad financiera, el ahorro de costos operativos y los protocolos de cobro y seguridad en las tiendas físicas de Inditex frente a sus metas de sustentabilidad.","fuentes":[{"etq":"Página web · caso · Buscador académico","ref":"Beontag. (s. f.). Sustainable RFID tags & labels: Biodegradable & recyclable [Etiquetas y rótulos RFID sostenibles: Biodegradables y reciclables]. Recuperado el 17 de noviembre de 2026.","liga":"https://www.beontag.com/rfid-tags-and-labels/category/rfid-sustainable-products/","aporta":"La comparación entre la sostenibilidad y el costo del invento.","ancla":5,"pasa":"Existe; La abrimos; Dice lo que creemos; Sabemos quién habla; Le sirve a la pregunta"},{"etq":"Artículo · concepto · Sugerida por un asistente de IA","ref":"Caicedo, C., Melo-López, L., Cabello-Alvarado, C., Cruz-Delgado, V. J., & Ávila-Orta, C. A. (2019). Biodegradable polymer nanocomposites applied to technical textiles: A review. DYNA, 86(211), 288–299.","liga":"https://doi.org/10.15446/dyna.v86n211.80230","aporta":"Una nueva perspectiva respecto de cómo se degradan los nanocomponentes textiles.","ancla":5,"pasa":"Existe; La abrimos; Dice lo que creemos; Sabemos quién habla; Le sirve a la pregunta"},{"etq":"Artículo · caso · BIDI UNAM","ref":"Colín-Orozco, J., Zapata-Torres, M., Pedroza-Islas, R., & Rodríguez-Gattorno, G. (2013). Crecimiento y caracterización de nanofibras obtenidas a partir de proteína aislada de suero lácteo y óxido de polietileno por la técnica de electrohilado. Superficies y Vacío, 26(2), 31–35.","liga":"https://www.scielo.org.mx/pdf/sv/v26n2/v26n2a1.pdf","aporta":"Demuestra experimentalmente la fabricación y caracterización de nanofibras mediante electrohilado.","ancla":5,"pasa":"Existe; La abrimos; Dice lo que creemos; Sabemos quién habla; Le sirve a la pregunta"},{"etq":"Artículo · concepto · BIDI UNAM","ref":"Gusmão, R. da S., Maciel, E. M., Frattini, W. C., de Medeiros, E. S., Fonseca, F. A. H., & Bianco, H. T. (2025). Advances and challenges in nanofiber production: Techniques and applications in nanotechnology. Polímeros, 35(4).","liga":"https://doi.org/10.1590/0104-1428.20250039","aporta":"Explica las técnicas de producción de nanofibras y su potencial de aplicación industrial en textiles inteligentes.","ancla":5,"pasa":"Existe; La abrimos; Dice lo que creemos; Sabemos quién habla; Le sirve a la pregunta"}]},"corta":false,"l10":"https://negociosinternacionales.fca.unam.mx/mod/forum/discuss.php?d=767#p956","l17":"https://negociosinternacionales.fca.unam.mx/mod/forum/discuss.php?d=814#p1003","c10":"10 nov · 18:12","c17":"17 nov · 18:29","pdf":""},{"id":"papol","nombre":"Equipo PAPOL","tema":"DiMo y los pagos digitales en México","ind":false,"m":[{"n":"Claudia Ivanna Arias Castro","r":""},{"n":"Oscar Isaac Coronado Serrano","r":""},{"n":"Paul Eduardo Cortes Zuñiga","r":""},{"n":"Angel Ricardo de Leon Chavez","r":""},{"n":"Fatima Ivett Delgadillo Vazquez","r":""},{"n":"Israel Osorio Vargas","r":""},{"n":"Ana Laura Paz Zaragoza","r":""},{"n":"Maria Andrea Silva Jimenez","r":""}],"p":["Su pregunta tiene dos partes: cómo ha contribuido DiMo y qué limita su uso. Si solo pudieran contestar una, ¿cuál?","Distinguen entre registrarse y usar. ¿Qué dato del Banco de México permite ver esa diferencia?","El 10 de noviembre iban de 2023 a 2026 y la pregunta nueva no trae fechas. ¿Se queda ese periodo?"],"a":{"innov":"Uso de Dimo para pagos digitales","sector":"K. Actividades financieras y de seguros. Subsección: 6411 Banca Central","recorte":"Dónde: México · Cuándo: 2023 - 2026 · Quiénes: Banco de México e instituciones financieras","clave":"Pagos digitales en México, nos referimos a Bancos e instituciones con operaciones dentro de México. A los bancos que están en la lista de Banxico (BBVA, Banamex, Santander, entre otros )\nNo nos referimos a: Bancos pequeños o extranjeros sin integración comercial, Cajas de ahorro o SOFOMES sin módulo móvil DiMo","preg":"¿Cuál ha sido el nivel de adopción y crecimiento del uso de DiMo como medio de pago digital en los bancos comerciales que operan en México durante el periodo 2023-2026?","hip":"Sospechamos que, aunque DiMo representa una innovación en los mecanismos de pagos digitales en México al permitir realizar transferencias mediante un número telefónico, su adopción ha sido desigual entre las instituciones bancarias. Consideramos que su implementación y utilización todavía enfrentan limitaciones relacionadas con la integración de los bancos, el conocimiento de los usuarios y la preferencia por otros medios de transferencia, como las operaciones tradicionales mediante SPEI.","cambio":"Cambiaríamos nuestra hipótesis si encontramos evidencia de un crecimiento significativo y sostenido en:\nEl número de usuarios registrados en DiMo.\nLa cantidad y el monto de las operaciones realizadas mediante esta modalidad.\nEl número de instituciones bancarias que han incorporado DiMo a sus aplicaciones.\nLa participación de DiMo dentro del total de transferencias digitales realizadas en México.\nSi los datos muestran una adopción amplia y un crecimiento sostenido, tendríamos que reconsiderar la idea de que su implementación ha sido limitada.","buscar":"Banco de México, CNBV, Informes anuales de los bancos, Aplicaciones y sitios oficiales, INEGI","reglas":"Les interesa a todos; Las fuentes se pueden conseguir; Las fuentes se pueden leer; Saben hacer lo que pide","pruebas":"Se reconoce de qué hablamos; Dice algo que no se sabe ya; Le sirve a una empresa del sector; Sabemos qué dato nos haría cambiar de idea"},"b":{"preg":"¿Cómo ha contribuido la implementación de DiMo, mediante la infraestructura del SPEI, a la evolución y adopción de los pagos digitales en México, y cuáles son los principales factores que limitan su utilización entre la población?","subs":["¿Qué papel desempeña DiMo en la simplificación de las transferencias electrónicas y en la interoperabilidad entre las instituciones financieras en México?","¿Qué barreras económicas, tecnológicas y de educación financiera explican la diferencia entre el número de usuarios registrados en DiMo y su utilización efectiva?"],"hip":"La implementación de DiMo ha contribuido a simplificar las transferencias electrónicas en México al permitir identificar a los beneficiarios mediante su número telefónico y aprovechar la infraestructura interoperable del SPEI. Sin embargo, su adopción efectiva todavía está limitada por el desconocimiento del servicio, los hábitos de uso del efectivo, la educación financiera y las diferencias en el acceso a los servicios digitales.","claves":"Pagos digitales — Digital Payments. · Transferencias electrónicas — Electronic Transfers. · Inclusión financiera — Financial Inclusion. · Interoperabilidad financiera — Financial Interoperability. · Infraestructura de pagos — Payment Infrastructure. · Dinero Móvil (DiMo) — Mobile Money. · Sistema de Pagos Electrónicos Interbancarios (SPEI) — Interbank Electronic Payments System. · Adopción tecnológica — Technology Adoption.","sabe":"Las fuentes coinciden en que México ha avanzado en la digitalización de sus sistemas de pago mediante el desarrollo de infraestructura como SPEI y la incorporación de herramientas como CoDi y DiMo. También muestran un crecimiento de las operaciones electrónicas y una mayor disponibilidad de alternativas para realizar transferencias y pagos sin efectivo","disc":"Las fuentes muestran una diferencia entre el acceso a los servicios financieros y su utilización efectiva. Aunque cada vez más personas cuentan con productos financieros y existen nuevas alternativas de pago, el efectivo continúa predominando en las compras cotidianas. Asimismo, el crecimiento de usuarios registrados en DiMo no necesariamente representa un uso frecuente del servicio","falta":"Hace falta analizar en qué medida DiMo está logrando que las personas utilicen efectivamente las transferencias digitales, más allá de su registro y disponibilidad. Por ello, nuestro trabajo busca identificar cómo contribuye a simplificar los pagos, qué beneficios ofrece y cuáles son las barreras que limitan su adopción entre la población mexicana","fuentes":[{"etq":"Artículo · caso · Buscador académico","ref":"Higgins, S. (2024). Financial technology adoption: Network externalities of cashless payments in Mexico. American Economic Review, 114(11), 3469–3512. https://doi.org/10.1257/aer.20201952?","liga":"https://doi.org/10.1257/aer.20201952?utm_source=chatgpt.com","aporta":"Analiza la adopción de tecnologías financieras y los efectos de red de los pagos sin efectivo en México. Permite comprender cómo la aceptación de medios de pago electrónicos por parte de los establecimientos influye también en la adopción de estos instrumentos entre los consumidores","ancla":5,"pasa":"Existe; La abrimos; Dice lo que creemos; Sabemos quién habla; Le sirve a la pregunta"},{"etq":"Artículo · caso · Buscador académico","ref":"Becerril-Velasco, C. I., & Ayala, E. C. (2026). Índice de adopción y uso de la banca electrónica en México. PAAKAT: Revista de Tecnología y Sociedad, 16(31). https://paakat.cugdl.udg.mx/index.php/paakat/article/view/962?","liga":"https://paakat.cugdl.udg.mx/index.php/paakat/article/view/962?utm_source=chatgpt.com","aporta":"Estudia la adopción de la banca electrónica en México utilizando datos de las ENIF 2021 y 2024. Identifica que el nivel educativo influye en el uso de aplicaciones móviles para realizar operaciones bancarias y que persisten diferencias de acceso entre los grupos de población","ancla":5,"pasa":"Existe; La abrimos; Dice lo que creemos; Sabemos quién habla; Le sirve a la pregunta"},{"etq":"Artículo · concepto · Buscador académico","ref":"Gbongli, K. (2022). A systematic review and weight analysis of mobile financial services adoption literature from 2011 to 2021. Theory, Methodology, Practice – Review of Business and Management, 18(2), 23–49https://doi.org/10.18096/TMP.2022.02.02?","liga":"https://doi.org/10.18096/TMP.2022.02.02?utm_source=chatgpt.com","aporta":"Presenta una revisión de 61 investigaciones sobre la adopción de servicios financieros móviles. Identifica factores como la facilidad de uso, la utilidad percibida, los hábitos y las normas sociales, que permiten explicar por qué las personas deciden utilizar o no herramientas como DiMo","ancla":5,"pasa":"Existe; La abrimos; Dice lo que creemos; Sabemos quién habla; Le sirve a la pregunta"},{"etq":"Informe · caso · Organismo","ref":"Banco de México. (2026). Informe anual sobre las infraestructuras de los mercados financieros 2025. https://www.banxico.org.mx/publicaciones-y-prensa/informe-anual-sobre-las-infraestructuras-de-los-me/%7BDF8FE964-F97C-1B2D-777B-B026EF74C9CF%7D.pdf","liga":"https://www.banxico.org.mx/publicaciones-y-prensa/informe-anual-sobre-las-infraestructuras-de-los-me/%7BDF8FE964-F97C-1B2D-777B-B026EF74C9CF%7D.pdf?utm_source=chatgpt.com","aporta":"Proporciona información oficial sobre la evolución de SPEI y DiMo. Particularmente, permite analizar el crecimiento de usuarios registrados, las instituciones participantes y el número de transferencias realizadas, elementos fundamentales para estudiar la adopción efectiva de DiMo","ancla":5,"pasa":"Existe; La abrimos; Dice lo que creemos; Sabemos quién habla; Le sirve a la pregunta"}]},"corta":false,"l10":"https://negociosinternacionales.fca.unam.mx/mod/forum/discuss.php?d=762#p951","l17":"https://negociosinternacionales.fca.unam.mx/mod/forum/discuss.php?d=810#p999","c10":"10 nov · 18:04","c17":"17 nov · 18:13","pdf":""},{"id":"desvelados","nombre":"Los desvelados","tema":"Energía y agua de los centros de datos de IA en Texas","ind":false,"m":[{"n":"Bruno Fernandez Becerril","r":"Evidencia"},{"n":"Diego Ignacio Gonzalez Guerra","r":"Evidencia"},{"n":"Alexsandra Carolina Hernandez Villeda","r":"Coordinación"},{"n":"Diego Lara Correa","r":"Relatoría"},{"n":"Fernando Montaño Martinez","r":"Datos"},{"n":"Cesar Morales Degante","r":"Contraargumento"},{"n":"Max Cristobal Mosso Hernandez","r":"Contraargumento"},{"n":"David Ivan Romero Chavez","r":"Datos"}],"p":["Xiao y sus coautores ponen a Texas entre los mejores estados. ¿Eso confirma su hipótesis o la complica?","¿Qué datos de ERCOT y del Plan Estatal de Agua de Texas ya tienen, y cuáles les faltan?","De Vries-Gao dice que los operadores no separan la IA en sus reportes. ¿Cómo van a medir lo que nadie reporta?"],"a":{"innov":"Energía ambiental","sector":"Centros de datos","recorte":"Dónde: Texas · Cuándo: 2020-2026 · Quiénes: Empresas de IA en USA","clave":"","preg":"¿Qué tan sostenibles serán los centros de datos a largo plazo?","hip":"No podran seguir operando dentro de 20 años","cambio":"Los centros de datos no impactan gravemente a los ecosistemas, ni a las comunidades en las que son instalados","buscar":"Google schoolar\nArticulos periodisticos","reglas":"Les interesa a todos; Las fuentes se pueden conseguir; Las fuentes se pueden leer; Saben hacer lo que pide","pruebas":"Se reconoce de qué hablamos; Dice algo que no se sabe ya; Le sirve a una empresa del sector; Sabemos qué dato nos haría cambiar de idea"},"b":{"preg":"¿En qué medida los centros de datos que las empresas estadounidenses de IA han instalado en el estado de Texas entre 2020 y 2026 pueden operar con energía renovable y con el agua disponible sin comprometer la red eléctrica ni el abasto de las comunidades donde se ubican?","subs":["¿Cuánta electricidad y agua consumen estos centros de datos y cómo se compara con la capacidad de la red eléctrica y con lo previsto en el Plan Estatal de Agua de Texas?","¿Qué medidas han tomado las empresas y el gobierno de Texas (y de Estados Unidos) para reducir ese impacto, y alcanzan?"],"hip":"Creemos que la demanda de electricidad y agua de los centros de datos de IA en Texas crece más rápido que la nueva generación renovable y que la planeación hídrica del estado, por lo que, sin enfriamiento de bajo consumo de agua, flexibilidad de carga y obligación de reportar consumos, su operación dependerá cada vez más del gas natural y competirá con el abasto de las comunidades","claves":"Centros de datos / data centers · Inteligencia artificial / Artificial intelligente · Texas · ERCOT · Huella hídrica / Water footprint · Estrés hídrico / Water stress · Energía renovable / Renawable energy · Demanda eléctrica / Load growth · Flexibilidad de carga / Load flexibility · Sostenibilidad / Sustainability","sabe":"Las fuentes coinciden en que la expansión de la IA eleva el consumo de electricidad y agua de los centros de datos, y en que su huella depende de dónde se ubican y de qué red eléctrica los abastece, incluida el agua que se usa para generar esa electricidad","disc":"Discuten si ese impacto puede volverse sostenible: Xiao et al. sostienen que con buena ubicación (Texas entre los mejores estados), una red más limpia y mayor eficiencia se reduciría gran parte del daño, aunque difícilmente se llegue a cero emisiones netas en 2030; Siddik et al. y Li et al. advierten que buena parte del consumo ya ocurre en regiones con estrés hídrico, y de Vries-Gao señala que las cifras siguen siendo muy inciertas","falta":"Ninguna de estas fuentes mide el caso concreto: cuánta de la energía y el agua que usan los centros de IA de Texas proviene realmente de fuentes renovables o no potables, en parte porque los operadores no separan la IA en sus reportes (de Vries-Gao); ahí entra nuestro trabajo","fuentes":[{"etq":"Artículo · concepto · Buscador académico","ref":"Siddik, M. A. B., Shehabi, A., & Marston, L. (2021). The environmental footprint of data centers in the United States. Environmental Research Letters, 16(6), Artículo 064017.","liga":"https://iopscience.iop.org/article/10.1088/1748-9326/abfba1","aporta":"Línea base previa al auge de la IA: una quinta parte de la huella hídrica directa de los servidores en Estados Unidos proviene de cuencas con estrés hídrico y casi la mitad usa electricidad de regiones con estrés hídrico","ancla":5,"pasa":"Existe; La abrimos; Dice lo que creemos; Sabemos quién habla; Le sirve a la pregunta"},{"etq":"Artículo · las dos · Sugerida por un asistente de IA","ref":"Xiao, T., Fuso Nerini, F., Matthews, H. D., Tavoni, M., & You, F. (2025). Environmental impact and net-zero pathways for sustainable artificial intelligence servers in the USA. Nature Sustainability, 8(12), 1541–1553.","liga":"https://www.nature.com/articles/s41893-025-01681-y","aporta":"Proyecta entre 731 y 1,125 millones de m3 de agua y entre 24 y 44 Mt de CO2 adicionales al año por servidores de IA en Estados unidos a 2030, concluye que difícilmente llegarán a cero emisiones netas y ubica a Texas entre los estados con mejor perfil de carbono y agua","ancla":5,"pasa":"Existe; La abrimos; Dice lo que creemos; Sabemos quién habla; Le sirve a la pregunta"},{"etq":"Artículo · concepto · Buscador académico","ref":"Li, P., Yang, J., Islam, M. A., & Ren, S. (2025). Making AI less \"thirsty\". Communications of the ACM, 68(7), 54–61.","liga":"https://dl.acm.org/doi/10.1145/3724499","aporta":"Aporta el método para calcular la huella hídrica de la IA (agua para enfriar servidores y para generar su electricidad) y proyecta entre 4.2 y 6.6 mil millones de m³ de extracción global en 2027","ancla":5,"pasa":"Existe; La abrimos; Dice lo que creemos; Sabemos quién habla; Le sirve a la pregunta"},{"etq":"Artículo · concepto · Sugerida por un asistente de IA","ref":"Vries-Gao, A. (2026). The carbon and water footprints of data centers and what this could mean for artificial intelligence. Patterns, 7(1), Artículo 101430","liga":"https://www.sciencedirect.com/science/article/pii/S2666389925002788?via%3Dihub","aporta":"Estima la huella de la IA en 2025 (32.6–79.7 Mt de CO2; 312.5–764.6 mil millones de litros de agua) y muestra que los operadores no separan la IA en sus reportes, lo que sustenta el hueco de información","ancla":5,"pasa":"Existe; La abrimos; Dice lo que creemos; Sabemos quién habla; Le sirve a la pregunta"}]},"corta":false,"l10":"https://negociosinternacionales.fca.unam.mx/mod/forum/discuss.php?d=761#p950","l17":"https://negociosinternacionales.fca.unam.mx/mod/forum/discuss.php?d=819#p1008","c10":"10 nov · 18:01","c17":"17 nov · 18:57","pdf":""},{"id":"cookies","nombre":"Se Aceptan Cookies","tema":"Hogar inteligente y control de los datos personales en Estados Unidos","ind":false,"m":[{"n":"Alan Hernandez Fernandez","r":"Coordinación"},{"n":"Julian Paz Estrada","r":"Evidencia"},{"n":"Eric Donaldo Rosales Ramirez","r":"Datos"},{"n":"Fernanda Tapia Olvera","r":"Contraargumento"},{"n":"Jimena Tellez Rodriguez","r":"Relatoría"}],"p":["¿Cómo van a distinguir entre quien acepta compartir sus datos, quien se resigna y quien no sabe que los comparte?","Tres de sus cinco fuentes son de Haney y sus coautores. ¿Qué voz falta: los fabricantes, el regulador, otro grupo de investigación?","Su recorte va de 2020 a 2026. ¿Qué cambió en esos años en el control que tiene la gente sobre sus datos?"],"a":{"innov":"Tecnología en el día a día: ¿comodidad, vigilancia o dependencia?","sector":"2640 Fabricación de aparatos electrónicos de consumo","recorte":"Dónde: Estados Unidos · Cuándo: 2020-2026 · Quiénes: Consumidores estadounidenses que utilizan aparatos electrónicos inteligentes","clave":"Cuando hablamos de aparatos electrónicos inteligentes nos referimos a dispositivos electrónicos de consumo que incorporan conexión a internet y funciones inteligentes, como televisores, bocinas y asistentes virtuales. Nos enfocaremos en cómo estos productos recopilan información de sus usuarios y cómo su uso frecuente influye en sus hábitos, privacidad y autonomía. Dejamos fuera los dispositivos industriales, la infraestructura de telecomunicaciones y los sistemas tecnológicos de uso exclusivamente empresarial.","preg":"¿De qué manera el uso de aparatos electrónicos inteligentes ha transformado los hábitos, la privacidad y la autonomía de los consumidores en Estados Unidos durante el periodo 2020-2026?","hip":"Creemos que el uso cada vez más frecuente de aparatos electrónicos inteligentes ha generado una mayor dependencia tecnológica en la sociedad estadounidense. Aunque estos dispositivos facilitan las actividades cotidianas, también recopilan información personal sobre los usuarios y pueden influir en sus decisiones, hábitos de consumo y formas de relacionarse con su entorno.","cambio":"Si encontramos que el aumento en el uso de estos dispositivos no está relacionado con una mayor dependencia tecnológica, ni representa cambios significativos en la privacidad, los hábitos o la autonomía de los consumidores, estaríamos equivocados y podríamos cambiar de opinión.","buscar":"En páginas oficiales del Pew Research Center, National Institute of Standards and Technology (NIST), U.S. Census Bureau y estadísticas sobre adopción de tecnología en hogares estadounidenses. Algunos actores clave podrían ser empresas fabricantes de dispositivos inteligentes, como Amazon, Google, Apple y Samsung, así como organizaciones de protección de la privacidad. Vamos a hacer observaciones detalladas a la incorporación de dispositivos inteligentes en los hogares, los datos personales que recopilan, las preocupaciones de privacidad y los cambios en los hábitos y la dependencia tecnológica de los consumidores.","reglas":"Les interesa a todos; Las fuentes se pueden conseguir; Las fuentes se pueden leer; Saben hacer lo que pide","pruebas":"Se reconoce de qué hablamos; Le sirve a una empresa del sector"},"b":{"preg":"¿De qué manera el uso de dispositivos inteligentes en los hogares de Estados Unidos, entre 2020 y 2026, ha influido en la privacidad y el control que los consumidores tienen sobre sus datos personales?","subs":["¿Qué tipo de información personal recopilan los dispositivos inteligentes y cuáles son las principales preocupaciones de privacidad de sus usuarios?","¿Cómo equilibran los consumidores los beneficios de comodidad y personalización de estos dispositivos con los riesgos de compartir sus datos personales?"],"hip":"Creemos que el uso de dispositivos inteligentes ha facilitado las actividades cotidianas de los consumidores estadounidenses, pero también ha aumentado su exposición a la recopilación de datos personales. Consideramos que muchos usuarios aceptan compartir información privada a cambio de comodidad y personalización, incluso cuando no conocen completamente cómo se utilizan sus datos o tienen poco control sobre ellos.","claves":"Hogares inteligentes / Smart homes · Dispositivos Intelogentes / Smart devices · Internet de las cosas / Internet o Things · Privacidad de los datos / Data privacy · Recopilación de datos / Data Collection · Autonomía de datos / data autonomy · Percepción del consumidor / consumer perceptions · Protección de datos personales / personal data protection","sabe":"Las investigaciones coinciden en que los dispositivos inteligentes ofrecen beneficios de comodidad y personalización, pero también generan riesgos para la privacidad. Además, muchos usuarios no conocen completamente cómo se recopilan y utilizan sus datos personales","disc":"consumidores aceptan compartir sus datos a cambio de comodidad y beneficios tecnológicos, mientras que otras enfatizan la falta de información, transparencia y control que tienen sobre su privacidad. También existen diferencias sobre quién debe asumir la responsabilidad de proteger esos datos: los usuarios, las empresas o el gobierno","falta":"Aunque existen investigaciones sobre los riesgos de privacidad de los dispositivos inteligentes, todavía hace falta comprender mejor cómo cambia el control que tienen los consumidores sobre sus datos personales según el tipo de dispositivo que utilizan. También es necesario conocer si los usuarios realmente comprenden qué información comparten y qué tanto pueden decidir sobre su uso","fuentes":[{"etq":"Artículo · concepto · Buscador académico","ref":"Buil-Gil, D., Kemp, S., Kuenzel, S., Coventry, L., Zakhary, S., Tilley, D., & Nicholson, J. (2023). The digital harms of smart home devices: A systematic literature review. Computers in Human Behavior, 145, 107770. https://doi.org/10.1016/j.chb.2023.107770","liga":"","aporta":"Una revisión de 63 investigaciones que identifica la invasión a la privacidad como uno de los principales riesgos de los dispositivos inteligentes en el hogar.","ancla":5,"pasa":"Existe; La abrimos; Dice lo que creemos; Sabemos quién habla; Le sirve a la pregunta"},{"etq":"Artículo · concepto · Sugerida por un asistente de IA","ref":"Chan-Olmsted, S., Chen, H., & Kim, H. J. (2024). In smartness we trust: Consumer experience, smart device personalization and privacy balance. Journal of Consumer Marketing, 41(6), 597–609. https://doi.org/10.1108/JCM-12-2021-5072","liga":"","aporta":"Explica cómo los consumidores equilibran la comodidad y personalización de los dispositivos inteligentes con sus preocupaciones por la privacidad y la pérdida de control.","ancla":5,"pasa":"Existe; La abrimos; Dice lo que creemos; Sabemos quién habla; Le sirve a la pregunta"},{"etq":"Artículo · las dos · Buscador académico","ref":"Haney, J., Acar, Y., & Furman, S. (2021). It's the company, the government, you and I: User perceptions of responsibility for smart home privacy and security. In 30th USENIX Security Symposium (pp. 411–428). USENIX Association. https://www.usenix.org/conference/usenixsecurity21/presentation/haney","liga":"","aporta":"A partir de entrevistas con 40 usuarios, analiza quién debería ser responsable de proteger la privacidad: los consumidores, los fabricantes o el gobierno.","ancla":5,"pasa":"Existe; La abrimos; Dice lo que creemos; Sabemos quién habla; Le sirve a la pregunta"},{"etq":"Informe · caso · Organismo","ref":"Haney, J., Furman, S., & Acar, Y. (2020). Research report: User perceptions of smart home privacy and security (NISTIR 8330). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.IR.8330","liga":"","aporta":"Presenta entrevistas con 40 usuarios y evidencia de que algunos aceptan riesgos de privacidad a cambio de los beneficios y la comodidad de sus dispositivos.","ancla":5,"pasa":"Existe; La abrimos; Dice lo que creemos; Sabemos quién habla; Le sirve a la pregunta"},{"etq":"Informe · caso · Organismo","ref":"Haney, J., Acar, Y., Li, A., & Haney, F. (2025). Survey on smart home users' security and privacy perceptions and actions: A device category perspective (NIST SP 1343). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.1343","liga":"","aporta":"Encuesta a 401 usuarios estadounidenses. Compara sus percepciones de privacidad y seguridad en cinco categorías de dispositivos, incluidos asistentes de voz, sensores y termostatos.","ancla":5,"pasa":"Existe; La abrimos; Dice lo que creemos; Sabemos quién habla; Le sirve a la pregunta"}]},"corta":false,"l10":"https://negociosinternacionales.fca.unam.mx/mod/forum/discuss.php?d=765#p954","l17":"https://negociosinternacionales.fca.unam.mx/mod/forum/discuss.php?d=816#p1005","c10":"10 nov · 18:11","c17":"17 nov · 18:39","pdf":""}];
+
+  /* Integrantes o datos que no están en la ficha del foro. */
+  const GAPS = ["WachiConductores: su estado del arte del 17 de noviembre es una lista de autores con enlaces. No trae hipótesis, preguntas secundarias, palabras clave, mapa ni roles.","Senslife: el foro cortó su estado del arte en la fuente 6, así que no tenemos su mapa.","future back to the past: el estado del arte venía en un archivo adjunto. Aquí están sus tres fuentes y un mapa breve, pero no lo que aporta cada fuente.","Sin roles en la ficha: WachiConductores, Kamikaze, S’Miles y Equipo PAPOL. A cualquiera de sus integrantes le puede tocar una pregunta de rol.","Mariana Zurisadai Flores Azuara participó en el foro al principio del semestre, pero no aparece en ningún equipo."];
+
+  const TEAMS = Object.fromEntries(D.map(t => [t.id, t]));
+  const DEFAULT_ORDER = D.map(t => t.id);
+
+  /* ── Bloques de la guía ─────────────────────────────────────────── */
+  const BLOCKS = [
+    { key:"apertura", name:"Apertura",                  c:"--cobalt", t:"--tint-blue"  },
+    { key:"pregunta", name:"La pregunta",               c:"--guinda", t:"--tint-red"   },
+    { key:"decision", name:"Con decisión",              c:"--amber",  t:"--tint-amber" },
+    { key:"lente",    name:"Con lente",                 c:"--teal",   t:"--tint-teal"  },
+    { key:"fuentes",  name:"Estado del arte y fuentes", c:"--teal",   t:"--tint-teal"  },
+    { key:"roles",    name:"Una por rol",               c:"--plum",   t:"--tint-plum"  },
+    { key:"ia",       name:"Uso de IA",                 c:"--cobalt", t:"--tint-blue"  },
+    { key:"cierre",   name:"Cierre",                    c:"--guinda", t:"--tint-red"   }
+  ];
+  const BY_KEY = Object.fromEntries(BLOCKS.map(b => [b.key, b]));
+
+  const ROLE_NAME = {
+    coordinacion:"Coordinación", evidencia:"Evidencia", datos:"Datos",
+    contraargumento:"Contraargumento", relatoria:"Relatoría"
+  };
+
+  /* ── Las 41 preguntas de la guía (las mismas de Geopolítica) ───────
+     Todas salen con la misma probabilidad. `x` marca las que muestran
+     algo del propio equipo: una fuente, una frase o su pregunta anterior. */
+  const Q = [
+    [1,"apertura","","Sin ver el trabajo: ¿qué pregunta responde y cuál es su respuesta, en dos frases?"],
+    [2,"apertura","","Si se lo explicaran a alguien de primer semestre en un minuto, ¿cómo lo dirían?"],
+    [3,"apertura","","¿Por qué eligieron este formato? ¿Qué les permitió hacer que otro no?"],
+    [4,"apertura","","¿Qué parte del trabajo les costó más y por qué?"],
+    [5,"pregunta","Abierta","¿Se puede contestar con un sí o un no? Si alguien la contesta en una línea, ¿qué se pierde?"],
+    [6,"pregunta","Acotada","¿Quién, dónde y desde cuándo? ¿Por qué ese periodo y no otro?"],
+    [7,"pregunta","Acotada","¿Qué dejaron fuera a propósito para que el trabajo cupiera?"],
+    [8,"pregunta","Con tensión","¿Quién gana y quién pierde? ¿Quién depende de quién?"],
+    [9,"pregunta","Con tensión","Si las cosas siguen como están, ¿quién paga el costo?"],
+    [10,"decision","Decisión de negocios","¿Quién usaría su respuesta y para decidir qué? Pónganle nombre: una empresa, un sector, una dependencia."],
+    [11,"decision","Decisión de negocios","Si esa empresa les diera cinco minutos, ¿qué le recomendarían hacer el lunes?"],
+    [12,"pregunta","Con evidencia","¿Cuál es el dato o el documento más fuerte que tienen? ¿De dónde salió?"],
+    [13,"pregunta","Con evidencia","¿Qué dato les hubiera gustado tener y no encontraron?"],
+    [14,"lente","Concepto y fuentes","¿Qué concepto explica su caso y de quién es (Merton, Pfaffenberger, Doctorow, Crawford, el Manual de Oslo u otro)?"],
+    [15,"lente","Concepto y fuentes","Explíquenme ese concepto sin usar la palabra que lo nombra. ¿Qué ven en el caso con él que sin él no verían?"],
+    [16,"pregunta","Cómo cambió","¿En qué cambió su pregunta desde la ficha del 10 de noviembre? ¿Qué los hizo cambiarla?","antes"],
+    [17,"pregunta","Cómo cambió","¿Qué les dijo el grupo el 24 de noviembre, cuando contaron cómo iban, y qué hicieron con eso?"],
+    [18,"fuentes","","¿Quién ya había estudiado su pregunta? ¿En qué coinciden esos autores y en qué discuten?"],
+    [19,"fuentes","","¿Qué parte del mapa seguía en blanco? ¿Su trabajo llena algo de ese hueco?"],
+    [20,"fuentes","","¿Cuál es la fuente académica que más les sirvió? ¿Qué argumenta, en sus palabras?"],
+    [21,"fuentes","","¿Qué encontraron en esta fuente? ¿Dónde la usan? ¿Cómo dieron con ella?","fuente"],
+    [22,"fuentes","","¿Qué quiere decir esta frase? ¿De qué fuente sale?","frase"],
+    [23,"fuentes","","¿Qué fuentes son del caso y cuáles del concepto? ¿Tienen de las dos capas?"],
+    [24,"fuentes","","¿Alguna fuente resultó no existir, estar mal citada o decir otra cosa? ¿Cómo lo comprobaron?"],
+    [25,"fuentes","","Si su caso es de 2025 o 2026, ¿cómo compensaron que todavía no haya investigación académica sobre él?"],
+    [26,"roles","coordinacion","¿Cómo se repartieron el trabajo? ¿Dónde se atoró el equipo y cómo lo resolvieron?"],
+    [27,"roles","datos","Pongan el problema en el mapa: ¿dónde pasa, cuánto pesa y desde cuándo?"],
+    [28,"roles","datos","¿De dónde sale la cifra o la gráfica principal? ¿Qué limitaciones tiene?"],
+    [29,"roles","evidencia","¿Qué estilo de cita usaron y por qué? ¿Cómo guardaron las fuentes durante el semestre?"],
+    [30,"roles","evidencia","¿Hay alguna fuente en la lista que no esté citada en el texto, o al revés?"],
+    [31,"roles","contraargumento","¿Cuál es el argumento más fuerte en contra de su conclusión?"],
+    [32,"roles","contraargumento","¿Qué evidencia, si apareciera mañana, los obligaría a cambiar la respuesta?"],
+    [33,"roles","relatoria","¿Qué discusión del equipo no quedó en el texto final y por qué?"],
+    [34,"roles","relatoria","¿Qué párrafo reescribieron más veces?"],
+    [35,"ia","Puerta de autoría","¿Usaron algún asistente de IA? ¿Para qué parte: buscar, resumir, traducir, redactar, revisar?"],
+    [36,"ia","Puerta de autoría","¿Qué les propuso que decidieron no usar? ¿Por qué?"],
+    [37,"ia","Puerta de autoría","¿Les dio alguna referencia que luego no pudieron encontrar?"],
+    [38,"cierre","Autocrítica","¿Cuál es el hallazgo que más los sorprendió?"],
+    [39,"cierre","Autocrítica","¿Cuál es el principal límite de su trabajo?"],
+    [40,"cierre","Autocrítica","Si tuvieran un semestre más, ¿qué investigarían después?"],
+    [41,"cierre","Autocrítica","¿Qué se llevan de este trabajo para su carrera en Negocios Internacionales?"]
+  ].map(([n, block, sub, text, x]) => ({ n, block, sub, text, x: x || null,
+      role: block === "roles" ? sub : null }));
+  const Q_BY_N = Object.fromEntries(Q.map(q => [q.n, q]));
+
+  const FOLLOW = [
+    "¿Por ejemplo?",
+    "¿Cómo lo saben? ¿Según quién?",
+    "¿Y eso qué cambia para la empresa?",
+    "¿Me lo dices con tus palabras, sin leer?",
+    "¿Qué diría alguien que no está de acuerdo?",
+    "¿Esto lo leyeron completo o solo el resumen?"
+  ];
+
+  const rolesOf = (label, ind) => {
+    if (ind) return Object.keys(ROLE_NAME);
+    const s = (label || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    const r = [];
+    if (s.includes("coord")) r.push("coordinacion");
+    if (s.includes("evid")) r.push("evidencia");
+    if (s.includes("dato")) r.push("datos");
+    if (s.includes("contra")) r.push("contraargumento");
+    if (s.includes("relat")) r.push("relatoria");
+    return r;
+  };
+  const crewOf = t => t.m.map(p => [p.n, t.ind ? "Trabajo individual" : p.r]);
+
+  /* ── Estado guardado en este navegador ──────────────────────────── */
+  const KEY = "entrevistas-sem3:";
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem(KEY + k)); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const load = id => { const v = store.get("t:" + id); return v && Array.isArray(v.hist) ? v : { hist:[] }; };
+  const save = (id, st) => store.set("t:" + id, st);
+
+  let order = (() => {
+    const v = store.get("order");
+    if (Array.isArray(v) && v.length === DEFAULT_ORDER.length && DEFAULT_ORDER.every(id => v.includes(id))) return v;
+    return DEFAULT_ORDER.slice();
+  })();
+  let done = new Set((store.get("done") || []).filter(id => TEAMS[id]));
+  const saveOrder = () => store.set("order", order);
+  const saveDone = () => store.set("done", [...done]);
+  const nextPending = after => {
+    const start = after ? order.indexOf(after) + 1 : 0;
+    for (let k = 0; k < order.length; k++) {
+      const id = order[(start + k) % order.length];
+      if (!done.has(id)) return id;
+    }
+    return null;
+  };
+
+  const $ = id => document.getElementById(id);
+  const rand = arr => arr[Math.floor(Math.random() * arr.length)];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  let view = "pick", teamId = null, state = null, block = "all", current = null, viewing = null, lastFollow = -1;
+
+  /* ── Turnos ─────────────────────────────────────────────────────── */
+  function renderPick() {
+    const ol = $("teams"); ol.textContent = "";
+    const nxt = nextPending();
+    order.forEach((id, i) => {
+      const t = TEAMS[id], st = load(id), n = st.hist.length, isDone = done.has(id);
+      const li = el("li", "trow" + (isDone ? " is-done" : "") + (id === nxt ? " is-next" : ""));
+      const b = el("button", "team-btn"); b.type = "button";
+      b.addEventListener("click", () => { location.hash = id; });
+      b.appendChild(el("span", "hr", String(i + 1)));
+      const nm = el("span", "nm", t.nombre);
+      if (id === nxt) nm.appendChild(el("span", "tag-next", "Sigue"));
+      nm.appendChild(el("small", null, `${t.tema} · ${t.ind ? "trabajo individual" : t.m.length + " integrantes"}`));
+      b.appendChild(nm);
+      b.appendChild(el("span", "prog" + (n ? " is-on" : ""), isDone ? "Ya pasó" : n ? `${n} ${n === 1 ? "pregunta" : "preguntas"}` : "Sin empezar"));
+      const d = el("button", "donebtn", "✓"); d.type = "button";
+      d.setAttribute("aria-pressed", String(isDone));
+      d.title = isDone ? `Quitar la marca de «${t.nombre}»` : `Marcar que «${t.nombre}» ya pasó`;
+      d.setAttribute("aria-label", d.title);
+      d.addEventListener("click", () => { toggleDone(id); renderPick(); });
+      li.append(b, d); ol.appendChild(li);
+    });
+    const c = done.size;
+    $("tally").innerHTML = "";
+    const b1 = el("b", null, String(c)); $("tally").append(b1, document.createTextNode(` de ${order.length} ya pasaron`));
+  }
+
+  function toggleDone(id, value) {
+    const on = value === undefined ? !done.has(id) : value;
+    if (on) done.add(id); else done.delete(id);
+    saveDone();
+  }
+
+  function shuffleOrder() {
+    const pending = order.filter(id => !done.has(id));
+    if (pending.length < 2) { toast("Ya no hay a quién sortear."); return; }
+    if (pending.some(id => load(id).hist.length) &&
+        !confirm("Algún equipo que falta ya tiene preguntas. ¿Sortear de todos modos el orden de los que faltan?")) return;
+    for (let i = pending.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1)); [pending[i], pending[j]] = [pending[j], pending[i]];
+    }
+    order = order.filter(id => done.has(id)).concat(pending);
+    saveOrder(); renderPick(); renderAll();
+    toast(`Nuevo orden: primero «${TEAMS[pending[0]].nombre}».`);
+  }
+
+  /* ── Vista del equipo ───────────────────────────────────────────── */
+  function asked() { return new Set(state.hist.map(h => h.n)); }
+  function counts() {
+    const c = TEAMS[teamId].m.map(() => 0);
+    state.hist.forEach(h => { if (h.who != null && h.who < c.length) c[h.who]++; });
+    return c;
+  }
+
+  function setView(v) {
+    view = v;
+    $("pickView").hidden = v !== "pick"; $("teamView").hidden = v !== "team"; $("allView").hidden = v !== "all";
+    $("navTurnos").toggleAttribute("aria-current", v === "pick"); if (v === "pick") $("navTurnos").setAttribute("aria-current", "page");
+    $("navEquipos").toggleAttribute("aria-current", v === "all"); if (v === "all") $("navEquipos").setAttribute("aria-current", "page");
+  }
+
+  function paintSlot() {
+    const i = order.indexOf(teamId);
+    const s = $("teamSlot");
+    s.textContent = `Turno ${i + 1} de ${order.length}` + (done.has(teamId) ? " · ya pasó ✓" : "");
+    s.classList.toggle("is-done", done.has(teamId));
+    $("doneBtn").textContent = nextPending(teamId) && nextPending(teamId) !== teamId ? "✓ Ya pasó · siguiente" : "✓ Ya pasó · terminar";
+  }
+
+  function openTeam(id) {
+    cancelRoll();
+    teamId = id; state = load(id); block = "all"; current = null; viewing = null;
+    const t = TEAMS[id];
+    $("teamName").textContent = t.nombre;
+    paintSlot();
+    document.title = `${t.nombre} · Entrevistas`;
+    const fl = $("fichaList"); fl.textContent = "";
+    [["Tema", t.tema], ["Su pregunta (17 nov)", t.b.preg || t.a.preg], ["Hipótesis", t.b.hip || t.a.hip], ["Recorte", t.a.recorte]].forEach(([k, v]) => {
+      if (!v) return;
+      fl.append(el("dt", null, k), el("dd", null, v));
+    });
+    $("fichaLink").href = "#equipos/" + id;
+    $("ficha").open = false;
+    setView("team");
+    timer.reset(); $("timerBtn").hidden = false;
+    const last = state.hist[state.hist.length - 1];
+    if (last) show(last, false); else showEmpty("Toca «Sacar pregunta» para empezar.");
+    renderSide(); renderChips();
+    window.scrollTo(0, 0);
+  }
+
+  function leaveTeam() {
+    cancelRoll();
+    teamId = null; timer.stop(); $("timerBtn").hidden = true;
+  }
+
+  function goHome() {
+    leaveTeam();
+    document.title = "Entrevistas · Seminario III 1746";
+    setView("pick"); renderPick(); window.scrollTo(0, 0);
+  }
+
+  function renderChips() {
+    const wrap = $("chips");
+    wrap.querySelectorAll(".chip").forEach(c => c.remove());
+    const doneQ = asked();
+    const mk = (key, label, color, total, left) => {
+      const b = el("button", "chip" + (left === 0 ? " is-done" : "")); b.type = "button";
+      b.setAttribute("aria-pressed", String(block === key));
+      if (color) { b.style.setProperty("--c", `var(${color})`); b.appendChild(el("span", "dot")); }
+      b.appendChild(document.createTextNode(label));
+      const n = el("span", "n", String(left)); n.title = `${left} de ${total} sin preguntar`; b.appendChild(n);
+      b.addEventListener("click", () => { block = key; renderChips(); });
+      wrap.appendChild(b);
+    };
+    mk("all", "Todas", null, Q.length, Q.filter(q => !doneQ.has(q.n)).length);
+    BLOCKS.forEach(b => {
+      const qs = Q.filter(q => q.block === b.key);
+      mk(b.key, b.name, b.c, qs.length, qs.filter(q => !doneQ.has(q.n)).length);
+    });
+  }
+
+  function renderSide() {
+    const t = TEAMS[teamId], crew = crewOf(t), c = counts();
+    const ul = $("crew"); ul.textContent = "";
+    crew.forEach(([name, role], i) => {
+      const li = el("li", viewing && viewing.who === i ? "is-now" : "");
+      li.append(el("span", "nm", name), el("span", "ct" + (c[i] ? "" : " is-zero"), String(c[i])));
+      if (role) li.appendChild(el("span", "rl", role));
+      ul.appendChild(li);
+    });
+    const ol = $("hist"); ol.textContent = "";
+    state.hist.slice().reverse().forEach(h => {
+      const q = Q_BY_N[h.n]; if (!q) return;
+      const li = el("li"), b = el("button", viewing === h ? "is-cur" : ""); b.type = "button";
+      const tx = el("span", null, q.text);
+      if (h.who != null && crew[h.who]) tx.appendChild(el("span", "hw", crew[h.who][0]));
+      b.append(el("span", "hn", String(q.n)), tx);
+      b.addEventListener("click", () => show(h, false));
+      li.appendChild(b); ol.appendChild(li);
+    });
+    $("histEmpty").hidden = state.hist.length > 0;
+    $("histCount").textContent = `${state.hist.length} de ${Q.length}`;
+  }
+
+  // `exclude` solo desempata entre quienes llevan menos preguntas;
+  // con `force` (botón «Otra persona») siempre se excluye.
+  function pickPerson(q, exclude, force) {
+    const t = TEAMS[teamId], crew = crewOf(t);
+    if (!crew.length) return null;
+    let idx = crew.map((_, i) => i);
+    if (q.role) {
+      const withRole = idx.filter(i => rolesOf(crew[i][1], t.ind).includes(q.role));
+      if (withRole.length) idx = withRole;
+    }
+    if (force && exclude != null && idx.length > 1) idx = idx.filter(i => i !== exclude);
+    const c = counts();
+    const min = Math.min(...idx.map(i => c[i]));
+    let best = idx.filter(i => c[i] === min);
+    if (exclude != null && best.length > 1) best = best.filter(i => i !== exclude);
+    return rand(best);
+  }
+
+  /* Lo que se muestra junto a las preguntas 16, 21 y 22. */
+  const sentences = s => (s || "").split(/(?<=[.;!?])\s+|\n+/).map(x => x.trim().replace(/[;]$/, ".")).filter(x => x.length >= 45 && x.length <= 340);
+  function extraFor(q, t) {
+    if (q.x === "fuente") {
+      const fs = (t.b.fuentes || []).filter(f => f.ref || f.etq);
+      if (!fs.length) return null;
+      const f = rand(fs);
+      return { l:"La fuente", t: f.ref || f.etq, s: f.ref ? f.etq : (f.liga || "") };
+    }
+    if (q.x === "frase") {
+      const pools = [["Su mapa · lo que ya se sabe", t.b.sabe], ["Su mapa · en qué discuten", t.b.disc], ["Su mapa · lo que falta", t.b.falta]]
+        .flatMap(([lbl, s]) => sentences(s).map(x => [lbl, x]));
+      if (!pools.length) (t.b.fuentes || []).forEach(f => sentences(f.aporta).forEach(x => pools.push(["Su estado del arte · lo que aporta una fuente", x])));
+      if (!pools.length) sentences(t.b.hip || t.a.hip).forEach(x => pools.push(["Su hipótesis", x]));
+      if (!pools.length) return null;
+      const [lbl, x] = rand(pools);
+      return { l:"La frase", t:`«${x}»`, s: lbl };
+    }
+    if (q.x === "antes") {
+      const a = t.a.preg, b = t.b.preg;
+      if (!a) return null;
+      const same = a.replace(/\W/g, "").toLowerCase() === (b || "").replace(/\W/g, "").toLowerCase();
+      return { l:"Su pregunta del 10 de noviembre", t:a, s: same ? "El 17 de noviembre la dejaron igual" : "El 17 de noviembre la cambiaron" };
+    }
+    return null;
+  }
+
+  function showEmpty(msg) {
+    current = null; viewing = null;
+    const card = $("qcard");
+    card.style.removeProperty("--accent"); card.style.removeProperty("--accent-tint");
+    $("qmeta").hidden = true; $("qextra").hidden = true; $("who").hidden = true; $("follow").hidden = true;
+    $("qtext").textContent = msg; $("qtext").classList.add("is-empty");
+  }
+
+  function show(h, animate) {
+    const q = Q_BY_N[h.n], b = BY_KEY[q.block], t = TEAMS[teamId], crew = crewOf(t);
+    viewing = h; current = h;
+    const card = $("qcard");
+    card.style.setProperty("--accent", `var(${b.c})`);
+    card.style.setProperty("--accent-tint", `var(${b.t})`);
+    $("qmeta").hidden = false;
+    $("qblock").textContent = b.name;
+    $("qsub").textContent = q.role ? ROLE_NAME[q.role] : q.sub;
+    $("qnum").textContent = q.n;
+    const qt = $("qtext"); qt.classList.remove("is-empty"); qt.textContent = q.text;
+    const x = h.x;
+    $("qextra").hidden = !x;
+    if (x) { $("qextraLbl").textContent = x.l; $("qextraText").textContent = x.t; $("qextraSub").textContent = x.s || ""; $("qextraSub").hidden = !x.s; }
+    const person = h.who != null ? crew[h.who] : null;
+    $("who").hidden = !person;
+    if (person) {
+      $("whoName").textContent = person[0];
+      $("whoRole").textContent = person[1] || "";
+      $("otherBtn").hidden = crew.length < 2;
+    }
+    $("follow").hidden = true; lastFollow = -1;
+    if (animate && !reduced) { card.classList.remove("is-in"); void card.offsetWidth; card.classList.add("is-in"); }
+    renderSide();
+  }
+
+  function draw() {
+    if (!teamId || rollTimer) return;
+    const doneQ = asked();
+    const pool = Q.filter(q => (block === "all" || q.block === block) && !doneQ.has(q.n));
+    if (!pool.length) {
+      const name = block === "all" ? "la guía" : `«${BY_KEY[block].name}»`;
+      toast(`Ya salieron todas las preguntas de ${name}.`);
+      if (block !== "all") { block = "all"; renderChips(); }
+      return;
+    }
+    const q = rand(pool);
+    const h = { n:q.n, who:pickPerson(q, current ? current.who : null) };
+    const x = q.x ? extraFor(q, TEAMS[teamId]) : null;
+    if (x) h.x = x;
+    state.hist.push(h); save(teamId, state);
+    roll(() => { show(h, true); renderChips(); });
+    if (!timer.running) timer.start();
+  }
+
+  let rollTimer = null;
+  function cancelRoll() {
+    if (!rollTimer) return;
+    clearInterval(rollTimer); rollTimer = null;
+    $("qcard").classList.remove("is-rolling");
+  }
+  function roll(cb) {
+    const card = $("qcard");
+    if (reduced) { cb(); return; }
+    cancelRoll();
+    card.classList.add("is-rolling");
+    const num = $("qnum"); $("qmeta").hidden = false;
+    const forTeam = teamId, forState = state;
+    let k = 0;
+    rollTimer = setInterval(() => {
+      num.textContent = 1 + Math.floor(Math.random() * Q.length);
+      if (++k >= 7) {
+        cancelRoll();
+        if (teamId === forTeam && state === forState) cb();
+      }
+    }, 55);
+  }
+
+  function otherPerson() {
+    if (!viewing || viewing.who == null) return;
+    const q = Q_BY_N[viewing.n];
+    const crew = TEAMS[teamId].m;
+    if (crew.length < 2) return;
+    const prev = viewing.who; viewing.who = null;
+    let next = pickPerson(q, prev, true);
+    if (next == null || next === prev) next = (prev + 1) % crew.length;
+    viewing.who = next; save(teamId, state); show(viewing, false);
+  }
+
+  function follow() {
+    if (!viewing) { toast("Primero saca una pregunta."); return; }
+    let i; do { i = Math.floor(Math.random() * FOLLOW.length); } while (i === lastFollow && FOLLOW.length > 1);
+    lastFollow = i;
+    $("followText").textContent = FOLLOW[i]; $("follow").hidden = false;
+  }
+
+  function finishTeam() {
+    if (!teamId) return;
+    const id = teamId;
+    toggleDone(id, true);
+    const nxt = nextPending(id);
+    toast(`✓ «${TEAMS[id].nombre}» ya pasó.`);
+    if (nxt) location.hash = nxt;
+    else { history.pushState("", "", location.pathname + location.search); goHome(); toast("¡Ya pasaron todos los equipos!"); }
+  }
+
+  function reset() {
+    if (!teamId || !state.hist.length) return;
+    if (!confirm(`¿Borrar las ${state.hist.length} preguntas que ya salieron para «${TEAMS[teamId].nombre}»?`)) return;
+    cancelRoll();
+    state = { hist:[] }; save(teamId, state); block = "all";
+    showEmpty("Toca «Sacar pregunta» para empezar."); renderSide(); renderChips(); timer.reset();
+  }
+
+  /* ── Los equipos: todo lo que entregaron ────────────────────────── */
+  function box(title, cls) { const b = el("div", "box" + (cls ? " " + cls : "")); b.appendChild(el("h3", null, title)); return b; }
+  function txt(parent, s, cls) { parent.appendChild(s ? el("p", cls, s) : el("p", "vacio", "No viene en la ficha.")); }
+
+  function renderAll() {
+    const people = D.reduce((n, t) => n + t.m.length, 0);
+    const fuentes = D.reduce((n, t) => n + (t.b.fuentes || []).length, 0);
+    const st = $("stats"); st.textContent = "";
+    [[D.length, "equipos"], [people, "personas"], [fuentes, "fuentes en el estado del arte"], [done.size, "ya pasaron"]].forEach(([n, l]) => {
+      const s = el("div", "stat"); s.append(el("b", null, String(n)), el("span", null, l)); st.appendChild(s);
+    });
+    const gl = $("gapList"); gl.textContent = "";
+    GAPS.forEach(g => gl.appendChild(el("li", null, g)));
+    $("gaps").hidden = !GAPS.length;
+
+    const list = $("tlist"); list.textContent = "";
+    order.forEach((id, i) => {
+      const t = TEAMS[id], a = t.a || {}, b = t.b || {};
+      const d = el("details", "tcard"); d.id = "eq-" + id;
+      const sm = el("summary");
+      const nm = el("span", "nm", t.nombre); nm.appendChild(el("small", null, t.tema));
+      sm.append(el("span", "ord", String(i + 1)), nm,
+        el("span", "st" + (done.has(id) ? " is-done" : ""), done.has(id) ? "Ya pasó ✓" : t.ind ? "Individual" : `${t.m.length} integrantes`));
+      d.appendChild(sm);
+      const body = el("div", "tbody");
+
+      // Integrantes
+      const bp = box(t.ind ? "Trabajo individual · cubre los cinco roles" : "Integrantes y roles", "full");
+      const ul = el("ul", "people");
+      t.m.forEach(p => { const li = el("li", null, p.n); li.appendChild(el("span", p.r ? "" : "none", t.ind ? "Los cinco roles" : (p.r || "Sin rol en la ficha"))); ul.appendChild(li); });
+      bp.appendChild(ul); body.appendChild(bp);
+
+      // Pregunta del 17 y estado del arte
+      const bq = box("Pregunta principal · estado del arte, 17 nov", "blue");
+      txt(bq, b.preg, "big-q");
+      if (b.subs && b.subs.length) {
+        bq.appendChild(el("h3", null, "Preguntas secundarias")).style.marginTop = ".7rem";
+        const ol = el("ol"); b.subs.forEach(s => ol.appendChild(el("li", null, s.replace(/^\d+\.\s*/, "")))); bq.appendChild(ol);
+      }
+      const hh = el("h3", null, "Hipótesis provisional"); hh.style.marginTop = ".7rem"; bq.appendChild(hh);
+      txt(bq, b.hip);
+      if (b.claves) { const kh = el("h3", null, "Palabras clave"); kh.style.marginTop = ".7rem"; bq.appendChild(kh); bq.appendChild(el("p", null, b.claves)); }
+      body.appendChild(bq);
+
+      // Ficha del 10
+      const ba = box("Ficha de la pregunta · 10 nov");
+      const dl = el("dl");
+      [["Pregunta tentativa", a.preg], ["Innovación", a.innov], ["Sector", a.sector], ["Recorte", a.recorte], ["Qué quieren decir", a.clave],
+       ["Lo que sospechaban", a.hip], ["Cambiarían de idea si", a.cambio], ["Dónde iban a buscar", a.buscar],
+       ["Las cuatro reglas", a.reglas], ["Las cuatro pruebas", a.pruebas]].forEach(([k, v]) => { if (v) dl.append(el("dt", null, k), el("dd", null, v)); });
+      ba.appendChild(dl); body.appendChild(ba);
+
+      // Fuentes
+      const fs = b.fuentes || [];
+      const bf = box(`Fuentes del estado del arte · ${fs.length}`, "full");
+      if (fs.length) {
+        const ol = el("ol", "fuentes");
+        fs.forEach(f => {
+          const li = el("li");
+          const e = el("div", "etq", f.etq || "");
+          if (f.ancla) { const an = el("span", "ancla" + (f.ancla < 3 ? " lo" : ""), `ancla ${f.ancla}/5`); if (f.pasa) an.title = f.pasa; e.appendChild(an); }
+          li.appendChild(e);
+          if (f.ref) li.appendChild(el("p", "ref", f.ref));
+          if (f.aporta) li.appendChild(el("p", "ap", f.aporta));
+          if (f.liga && /^https?:\/\//.test(f.liga)) { const p = el("p", "ln"); const aL = el("a", null, f.liga); aL.href = f.liga; aL.target = "_blank"; aL.rel = "noopener"; p.appendChild(aL); li.appendChild(p); }
+          else if (f.liga) li.appendChild(el("p", "ln", f.liga));
+          ol.appendChild(li);
+        });
+        bf.appendChild(ol);
+      } else bf.appendChild(el("p", "vacio", "No subieron fuentes."));
+      body.appendChild(bf);
+
+      // El mapa
+      const bm = box("El mapa", "full");
+      const m3 = el("div", "mapa3");
+      [["Lo que ya se sabe", b.sabe], ["En qué discuten", b.disc], ["Lo que falta", b.falta]].forEach(([k, v]) => {
+        const c = el("div"); c.appendChild(el("h3", null, k)); txt(c, v); m3.appendChild(c);
+      });
+      bm.appendChild(m3); body.appendChild(bm);
+
+      // Preguntas del 24
+      if (t.p && t.p.length) {
+        const b24 = box("Lo que les preguntamos el 24 de noviembre", "full");
+        const ol = el("ol"); t.p.forEach(s => ol.appendChild(el("li", null, s))); b24.appendChild(ol); body.appendChild(b24);
+      }
+
+      // Enlaces y faltantes
+      const bl = box("En el foro", "full");
+      const links = el("div", "links");
+      [[t.l10, `Pregunta · ${t.c10 || "10 nov"}`], [t.l17, `Estado del arte · ${t.c17 || "17 nov"}`]].forEach(([href, lbl]) => {
+        if (!href) return; const aL = el("a", "tbtn", lbl + " ↗"); aL.href = href; aL.target = "_blank"; aL.rel = "noopener"; links.appendChild(aL);
+      });
+      const go = el("a", "tbtn", "Entrevistar →"); go.href = "#" + id; links.appendChild(go);
+      bl.appendChild(links);
+      const flags = [];
+      if (t.corta) flags.push("El foro cortó la ficha del estado del arte");
+      if (!b.sabe && !b.disc && !b.falta) flags.push("Sin mapa");
+      if (!b.hip) flags.push("Sin hipótesis en el estado del arte");
+      if (!t.ind && t.m.every(p => !p.r)) flags.push("Sin roles");
+      if (flags.length) { const fp = el("p"); fp.style.marginTop = ".6rem"; flags.forEach(f => fp.appendChild(el("span", "flag", f))); bl.appendChild(fp); }
+      body.appendChild(bl);
+
+      d.appendChild(body); list.appendChild(d);
+    });
+  }
+
+  function openAllView(focus) {
+    leaveTeam();
+    document.title = "Los equipos · Entrevistas";
+    setView("all"); renderAll();
+    if (focus && TEAMS[focus]) {
+      const d = $("eq-" + focus); d.open = true;
+      requestAnimationFrame(() => d.scrollIntoView({ block:"start" }));
+    } else window.scrollTo(0, 0);
+  }
+
+  /* ── Cronómetro ─────────────────────────────────────────────────── */
+  const timer = (() => {
+    const tEl = $("timerBtn");
+    let start = 0, acc = 0, iv = null;
+    const fmt = ms => { const s = Math.floor(ms / 1000); return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
+    const paint = () => {
+      const ms = acc + (iv ? Date.now() - start : 0);
+      tEl.textContent = (iv ? "" : "❚❚ ") + fmt(ms);
+      tEl.classList.toggle("is-warn", ms >= 10 * 60e3 && ms < 12 * 60e3);
+      tEl.classList.toggle("is-over", ms >= 12 * 60e3);
+    };
+    return {
+      get running() { return !!iv; },
+      start() { if (iv) return; start = Date.now(); iv = setInterval(paint, 500); paint(); },
+      stop() { if (!iv) return; acc += Date.now() - start; clearInterval(iv); iv = null; paint(); },
+      toggle() { iv ? this.stop() : this.start(); },
+      reset() { clearInterval(iv); iv = null; acc = 0; paint(); tEl.textContent = "00:00"; tEl.classList.remove("is-warn", "is-over"); }
+    };
+  })();
+
+  /* ── Utilidades ─────────────────────────────────────────────────── */
+  let toastT;
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("is-on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("is-on"), 2600); }
+
+  function applyTheme(v) {
+    if (v === "light" || v === "dark") document.documentElement.setAttribute("data-theme", v);
+    else document.documentElement.removeAttribute("data-theme");
+  }
+  const isDark = () => (document.documentElement.getAttribute("data-theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+  const paintTheme = () => { $("themeBtn").textContent = isDark() ? "☀️" : "🌙"; };
+  applyTheme(store.get("theme")); paintTheme();
+  $("themeBtn").addEventListener("click", () => {
+    const next = isDark() ? "light" : "dark";
+    applyTheme(next); store.set("theme", next); paintTheme();
+  });
+
+  const fsEl = document.documentElement;
+  const canFs = !!(fsEl.requestFullscreen || fsEl.webkitRequestFullscreen);
+  $("fsBtn").hidden = !canFs;
+  $("fsBtn").addEventListener("click", () => {
+    const on = document.fullscreenElement || document.webkitFullscreenElement;
+    if (on) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else (fsEl.requestFullscreen || fsEl.webkitRequestFullscreen).call(fsEl);
+  });
+
+  const toTurnos = e => { if (e) e.preventDefault(); if (location.hash) history.pushState("", "", location.pathname + location.search); goHome(); };
+  $("homeBtn").addEventListener("click", () => toTurnos());
+  $("navTurnos").addEventListener("click", toTurnos);
+  $("shuffleBtn").addEventListener("click", shuffleOrder);
+  $("drawBtn").addEventListener("click", draw);
+  $("followBtn").addEventListener("click", follow);
+  $("doneBtn").addEventListener("click", finishTeam);
+  $("otherBtn").addEventListener("click", otherPerson);
+  $("resetBtn").addEventListener("click", reset);
+  $("timerBtn").addEventListener("click", () => timer.toggle());
+  $("openAll").addEventListener("click", () => document.querySelectorAll("details.tcard").forEach(d => { d.open = true; }));
+  $("closeAll").addEventListener("click", () => document.querySelectorAll("details.tcard").forEach(d => { d.open = false; }));
+
+  document.addEventListener("keydown", e => {
+    if (!teamId || e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea") return;
+    const onControl = tag === "button" || tag === "summary" || tag === "a";
+    if (e.key === "ArrowRight" || e.key === "PageDown" || ((e.key === " " || e.key === "Enter") && !onControl)) { e.preventDefault(); draw(); }
+    else if (e.key === "r" || e.key === "R") follow();
+    else if (e.key === "p" || e.key === "P") otherPerson();
+    else if (e.key === "Escape") toTurnos();
+  });
+
+  function route() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h === "equipos" || h.startsWith("equipos/")) openAllView(h.split("/")[1]);
+    else if (TEAMS[h]) openTeam(h);
+    else goHome();
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
