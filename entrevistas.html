@@ -96,6 +96,7 @@ main{flex:1;width:100%;max-width:1500px;margin:0 auto;padding:clamp(16px,2.4vw,3
 .pick-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem .8rem;margin:0 0 1.2rem}
 .tally{font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:auto}
 .tally b{color:var(--ink);font-weight:500}
+#wipeBtn{color:var(--guinda);border-color:var(--guinda)}
 .teams{list-style:none;margin:0;padding:0;display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr))}
 .trow{display:flex;gap:.6rem;align-items:stretch}
 .team-btn{
@@ -291,6 +292,7 @@ details.tcard[open] > summary{border-bottom:2px solid var(--edge)}
       <div class="pick-tools">
         <span class="tally" id="tally"></span>
         <button class="tbtn" type="button" id="shuffleBtn" title="Sortea el orden de los equipos que faltan">🎲 <span>Sortear el orden</span></button>
+        <button class="tbtn" type="button" id="wipeBtn" title="Borra las preguntas y las marcas de todos los equipos y regresa al orden original">↺ <span>Borrar todo y empezar de cero</span></button>
       </div>
       <ol class="teams" id="teams"></ol>
     </section>
@@ -551,6 +553,18 @@ details.tcard[open] > summary{border-bottom:2px solid var(--edge)}
     order = order.filter(id => done.has(id)).concat(pending);
     saveOrder(); renderPick(); renderAll();
     toast(`Nuevo orden: primero «${TEAMS[pending[0]].nombre}».`);
+  }
+
+  function wipeAll() {
+    const asked = DEFAULT_ORDER.reduce((n, id) => n + load(id).hist.length, 0);
+    if (!asked && !done.size && order.join() === DEFAULT_ORDER.join()) { toast("Ya está todo en cero."); return; }
+    const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+    if (!confirm(`¿Borrar todo y empezar de cero? Se pierden ${pl(asked, "pregunta", "preguntas")} y ${pl(done.size, "equipo marcado", "equipos marcados")}, y el orden vuelve al original.`)) return;
+    DEFAULT_ORDER.forEach(id => { try { localStorage.removeItem(KEY + "t:" + id); } catch (e) {} });
+    try { localStorage.removeItem(KEY + "done"); localStorage.removeItem(KEY + "order"); } catch (e) {}
+    done = new Set(); order = DEFAULT_ORDER.slice();
+    renderPick(); window.scrollTo(0, 0);
+    toast("Listo: todo en cero.");
   }
 
   /* ── Vista del equipo ───────────────────────────────────────────── */
@@ -975,6 +989,7 @@ details.tcard[open] > summary{border-bottom:2px solid var(--edge)}
   $("homeBtn").addEventListener("click", () => toTurnos());
   $("navTurnos").addEventListener("click", toTurnos);
   $("shuffleBtn").addEventListener("click", shuffleOrder);
+  $("wipeBtn").addEventListener("click", wipeAll);
   $("drawBtn").addEventListener("click", draw);
   $("followBtn").addEventListener("click", follow);
   $("doneBtn").addEventListener("click", finishTeam);
