@@ -966,3 +966,23 @@ html[data-theme="dark"] .fold[open] > summary::after{color:#180510}
   .fold > summary{box-shadow:none}
   .fold > summary::after,.vault-lock{display:none}
 }
+
+/* ── Cierre del seminario: sale el día después de la última sesión ─────── */
+.cierre .cierre-grid{margin-bottom:3rem}
+.cierre-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1.6rem,4vw,3rem);align-items:start}
+.cierre-carta h2{font-family:var(--display);font-weight:900;letter-spacing:-.03em;font-size:clamp(2.2rem,5.4vw,3.8rem);line-height:1;margin:.4rem 0 1.2rem}
+.cierre-carta h2 em{font-weight:400;color:var(--guinda)}
+.cierre-carta p{max-width:40rem}
+.cierre-firma{margin-top:1.4rem;padding-top:1rem;border-top:2px dashed var(--line);color:var(--ink-soft)}
+.cierre-firma b{display:inline-block;margin-top:.4rem;font-family:var(--display);color:var(--ink)}
+.cierre-galeria{position:sticky;top:6rem;background:var(--tint-red)}
+.cierre-cifras{font:600 .82rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:.2rem 0 1rem}
+.cierre-cifras b{font:900 2.2rem/1 var(--display);letter-spacing:-.02em;color:var(--guinda);margin-right:.3rem}
+.cierre-cifras b + b{margin-left:1rem}
+.cierre-equipos{list-style:none;margin:0 0 1.2rem;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.cierre-equipos li{font:600 .78rem/1 var(--sans);background:var(--card);border:1.5px solid var(--edge);border-radius:999px;padding:.38rem .7rem;color:var(--ink)}
+@media (max-width:860px){
+  .cierre-grid{grid-template-columns:1fr}
+  .cierre-galeria{position:static}
+}
+@media print{ .cierre-galeria{position:static} }

@@ -12,8 +12,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c1123f'/%3E%3Ccircle cx='16' cy='16' r='10.5' fill='none' stroke='%23f6f1e6' stroke-width='1.3'/%3E%3Cellipse cx='16' cy='16' rx='4.4' ry='10.5' fill='none' stroke='%23f6f1e6' stroke-width='1.1'/%3E%3Cpath d='M5.5 16h21M8 10.4h16M8 21.6h16' stroke='%23f6f1e6' stroke-width='1.1'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="assets/index/sem3.css?v=2026-11-03">
-  <script defer src="assets/index/sem3.js?v=2026-11-03"></script>
+  <link rel="stylesheet" href="assets/index/sem3.css?v=2026-12-02">
+  <script defer src="assets/index/sem3.js?v=2026-12-02"></script>
 </head>
 <body>
   <a class="skip-link" href="#sesion-actual">Ir a la sesión de hoy</a>
@@ -75,7 +75,7 @@
 
         <div class="cta-row">
           <a class="btn btn-primary" href="#sesion-actual" id="heroCta">Lo de esta sesión →</a>
-          <a class="btn btn-ghost" href="trabajos.html">Trabajos del Seminario 2027-1</a>
+          <a class="btn btn-ghost" href="trabajos.html" id="heroCta2">Trabajos del Seminario 2027-1</a>
         </div>
       </div>
 
@@ -96,7 +96,7 @@
     <div class="nowbar-inner">
       <p class="nowbar-item"><span><i class="live-dot" aria-hidden="true"></i>Hoy</span><strong id="todayDate">—</strong></p>
       <p class="nowbar-item"><span id="activeWhen">Sesión</span><strong id="activeSession">—</strong></p>
-      <p class="nowbar-item"><span>Trae contigo</span><strong id="todayBring">—</strong></p>
+      <p class="nowbar-item"><span id="bringLabel">Trae contigo</span><strong id="todayBring">—</strong></p>
     </div>
   </section>
 
@@ -111,6 +111,32 @@
 
       <div class="timeline" id="timeline">
         <div class="tl-track" id="tlTrack" role="tablist" aria-label="Sesiones del seminario"></div>
+      </div>
+
+      <!-- ─────────── CIERRE DEL SEMINARIO · DESDE EL 2 DE DICIEMBRE ─────────── -->
+      <div class="session-panel cierre" id="panel-16" data-sesion="16" role="tabpanel" aria-labelledby="tab-16" tabindex="-1" hidden>
+        <div class="cierre-grid">
+          <div class="cierre-carta">
+            <p class="kicker">Cierre del Seminario · 18 de agosto — 1 de diciembre de 2026</p>
+            <h2 id="cierreTitle">¡Felicidades, grupo!<br><em>Lo lograron.</em></h2>
+            <p class="lead">Empezamos el 18 de agosto preguntándonos qué tecnología nos movía. Terminamos con nueve equipos que escogieron una innovación, le hicieron una pregunta y la siguieron hasta sus números.</p>
+            <p>En la primera sesión, el radar del grupo encontró un punto ciego: casi todos seguíamos el software y casi nadie la materia de la que están hechas las cosas. Varios de sus trabajos fueron justo ahí: a las fábricas de chips de Asia, a las líneas de autopartes de Coahuila, al agua y la luz de los centros de datos de Texas, a los muelles de Manzanillo. Otros siguieron el dinero —el SPEI, DiMo, el streaming— y la ropa que compramos en Inditex.</p>
+            <p>Hicieron wikis, páginas, videos, podcasts, ensayos e informes. Cada uno está en la galería, con los nombres de quienes lo hicieron. Vayan a verlos: ahí está lo que el grupo aprendió en un semestre.</p>
+            <p class="cierre-firma">Gracias por su trabajo, por sus preguntas y por cada martes. Fue un gusto aprender con ustedes.<br><b>— Dr. Jorge Cardiel Herrera</b></p>
+          </div>
+
+          <a class="link-card is-red cierre-galeria" href="trabajos.html">
+            <span class="pill">La galería del grupo</span>
+            <h3>Trabajos del Seminario 2027-1</h3>
+            <p class="cierre-cifras"><b>9</b> equipos <b>11</b> trabajos</p>
+            <ul class="cierre-equipos" aria-label="Los equipos">
+              <li>WachiConductores</li><li>Senslife</li><li>Se Aceptan Cookies</li>
+              <li>Future back to the past</li><li>Kamikaze</li><li>Los desvelados</li>
+              <li>PAPOL</li><li>S’Miles</li><li>Bellozantes</li>
+            </ul>
+            <p class="go">Ver los trabajos →</p>
+          </a>
+        </div>
       </div>
 
       <!-- ─────────── SESIÓN 15 · PNG · EL SUR GLOBAL EN LA GOBERNANZA DE LA IA ─────────── -->

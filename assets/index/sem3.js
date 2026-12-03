@@ -159,7 +159,8 @@
     12: ["Ensamblar, diseñar, decidir.", "¿Dónde queremos participar?"],
     13: ["La nube está hecha de minas.", "Y de manos que nadie ve."],
     14: ["Las máquinas no despiden a nadie.", "Alguien decide hacerlo."],
-    15: ["Toda tecnología tiene reglas.", "La pregunta es quién las escribe."]
+    15: ["Toda tecnología tiene reglas.", "La pregunta es quién las escribe."],
+    16: ["Gracias, grupo.", "Lo que investigaron ya es de todos."]
   };
 
   const heroTitle = $(".hero-title");
@@ -242,6 +243,29 @@
     ctaEl.textContent = `${current.date > cursor ? "Lo que sigue" : "Lo de hoy"}: ${current.title} →`;
   }
 
+  /* ── Cierre: desde el día siguiente a la última sesión ──────────────── */
+  // Sale en la bitácora como una parada más («Cierre del Seminario», panel 16),
+  // la portada da las gracias y manda a la galería de trabajos finales.
+  // Con ?fecha= anterior al cierre, la página se ve como en su sesión.
+  const CIERRE = 16;
+  const ultima = sessions[sessions.length - 1];
+  const terminado = cursor > ultima.date;
+  const diaCierre = new Date(Date.parse(`${ultima.date}T12:00:00Z`) + 864e5).toISOString().slice(0, 10);
+  if (terminado) {
+    ponerLema(CIERRE);
+    if (ctaEl) {
+      ctaEl.textContent = "Ver los trabajos del grupo →";
+      ctaEl.href = "trabajos.html";
+    }
+    const cta2 = $("#heroCta2");
+    if (cta2) {
+      cta2.textContent = "La bitácora del seminario";
+      cta2.href = "#sesion-actual";
+    }
+    const bringLabel = $("#bringLabel");
+    if (bringLabel) bringLabel.textContent = "Trabajos finales";
+  }
+
   const countEl = $("#sessionCount");
   if (countEl) countEl.textContent = `${pad(listed.length)} / ${sessions.length}`;
 
@@ -252,7 +276,7 @@
   const panels = $$(".session-panel");
 
   const bringEl = $("#todayBring");
-  if (bringEl) bringEl.textContent = current.bring;
+  if (bringEl) bringEl.textContent = terminado ? "9 equipos · 11 trabajos en la galería" : current.bring;
 
   const panelFor = n => panels.find(p => Number(p.dataset.sesion) === n) || null;
 
@@ -278,7 +302,7 @@
     };
 
     listed.forEach(s => {
-      const esHoy = s.number === current.number;
+      const esHoy = !terminado && s.number === current.number;
       const adelantada = s.number > current.number;
       const cuando = s.date === cursor          ? "Hoy"
                    : vispera(s.date) === cursor ? "Mañana"
@@ -314,6 +338,30 @@
       stops.push(btn);
     });
 
+    if (terminado && panelFor(CIERRE)) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tl-stop is-live tl-cierre";
+      btn.id = `tab-${CIERRE}`;
+      btn.dataset.sesion = CIERRE;
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", "false");
+      btn.setAttribute("aria-controls", `panel-${CIERRE}`);
+      btn.tabIndex = -1;
+      btn.innerHTML =
+        `<span class="tl-mark" aria-hidden="true"></span>` +
+        `<span class="tl-card">` +
+          `<span class="tl-num">Fin</span>` +
+          `<time datetime="${diaCierre}">${shortDate(diaCierre)}</time>` +
+          `<strong>Cierre del Seminario</strong>` +
+          `<small>¡Felicidades, grupo! · Los trabajos finales</small>` +
+          `<span class="tl-tag">Cierre</span>` +
+        `</span>`;
+      btn.addEventListener("click", () => openSession(CIERRE));
+      track.appendChild(btn);
+      stops.push(btn);
+    }
+
     const faltan = sessions.length - listed.length;
     if (faltan > 0) {
       const resto = document.createElement("div");
@@ -348,10 +396,12 @@
     // Al abrir: la sesión que pida la liga, si no la de hoy, si no la última escrita.
     // Una sesión que se adelantó a la bitácora solo se abre si la liga la pide.
     const pedida = Number(params.get("sesion"));
-    const enLinea  = listed.filter(s => panelFor(s.number)).map(s => s.number);
+    const enLinea  = listed.filter(s => panelFor(s.number)).map(s => s.number)
+      .concat(terminado && panelFor(CIERRE) ? [CIERRE] : []);
     const escritas = unlocked.filter(s => panelFor(s.number)).map(s => s.number);
     const inicio =
       (enLinea.includes(pedida) && pedida) ||
+      (terminado && panelFor(CIERRE) && CIERRE) ||
       (escritas.includes(current.number) && current.number) ||
       escritas[escritas.length - 1];
 

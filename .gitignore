@@ -14,3 +14,5 @@ __pycache__/
 *.pdf
 # …salvo los que se publican como material de clase
 !assets/presentacion/**/*.pdf
+# …y los trabajos finales escritos de la galería
+!assets/trabajos/archivos/*.pdf
