@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c1123f">
+  <meta name="description" content="Los trabajos finales del Seminario de Negocios Internacionales III · FCA UNAM · Grupo 1746 · 2027-1: wikis y páginas, videos y podcasts, ensayos e informes.">
+  <meta property="og:title" content="Trabajos del Seminario 2027-1 · Seminario III 1746">
+  <meta property="og:description" content="Wikis, páginas, videos, podcasts y ensayos: lo que investigó el grupo 1746 sobre innovación y negocios internacionales.">
+  <meta property="og:type" content="website">
+  <title>Trabajos del Seminario 2027-1 · Seminario III · FCA UNAM</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c1123f'/%3E%3Ccircle cx='16' cy='16' r='10.5' fill='none' stroke='%23f6f1e6' stroke-width='1.3'/%3E%3Cellipse cx='16' cy='16' rx='4.4' ry='10.5' fill='none' stroke='%23f6f1e6' stroke-width='1.1'/%3E%3Cpath d='M5.5 16h21M8 10.4h16M8 21.6h16' stroke='%23f6f1e6' stroke-width='1.1'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/index/sem3.css">
+  <style>
+    .galeria-head { max-width:50rem; margin-bottom:2rem; }
+    .galeria-head h1 {
+      font-family:var(--display); font-weight:900; letter-spacing:-.03em;
+      font-size:clamp(2.4rem,6vw,4.2rem); line-height:1; margin:.4rem 0 1rem;
+    }
+    .galeria-head h1 em { font-weight:400; color:var(--guinda); }
+
+    .indice { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1rem; margin:0 0 3.4rem; }
+    .indice a {
+      display:flex; align-items:baseline; gap:.8rem; text-decoration:none; color:var(--ink);
+      background:var(--card); border:2px solid var(--edge); border-radius:var(--radius-sm);
+      box-shadow:var(--shadow-xs); padding:.9rem 1.1rem; transition:transform var(--t), box-shadow var(--t);
+    }
+    .indice a:hover { transform:translate(-2px,-2px); box-shadow:var(--shadow-sm); }
+    .indice b { font:900 2rem/1 var(--display); color:var(--guinda); }
+    .indice span { font-weight:700; line-height:1.25; }
+    .indice small { display:block; font:500 .74rem/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-top:.2rem; }
+
+    .bloque { margin-bottom:4rem; scroll-margin-top:5.5rem; }
+    .bloque > .section-head { margin-bottom:1.6rem; }
+
+    .obras { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr)); gap:1.6rem; }
+    .obra {
+      display:flex; flex-direction:column; min-width:0;
+      background:var(--card); border:2px solid var(--edge); border-radius:var(--radius);
+      box-shadow:var(--shadow-sm); overflow:hidden;
+    }
+    .obra-media {
+      position:relative; display:block; aspect-ratio:16/10; background:var(--paper-2);
+      border-bottom:2px solid var(--edge); overflow:hidden;
+    }
+    .obra-media img, .obra-media video {
+      display:block; width:100%; height:100%; object-fit:cover; object-position:top center;
+    }
+    .obra-media video { object-fit:contain; background:#0b0f15; }
+    a.obra-media img { transition:transform .35s ease; }
+    a.obra-media:hover img { transform:scale(1.03); }
+    .obra-media .dur {
+      position:absolute; right:.6rem; bottom:.6rem; pointer-events:none;
+      font:600 .74rem/1 var(--mono); letter-spacing:.05em; color:#fff;
+      background:rgba(11,15,21,.82); border-radius:6px; padding:.32rem .45rem;
+    }
+    .obra-media .dur.arriba { top:.6rem; bottom:auto; }
+
+    /* portada del podcast sin imagen */
+    .portada-audio {
+      display:flex; flex-direction:column; justify-content:space-between; height:100%;
+      padding:1.2rem 1.3rem; background:var(--ink); color:var(--paper);
+    }
+    .portada-audio .k { font:600 .74rem/1.3 var(--mono); letter-spacing:.14em; text-transform:uppercase; opacity:.75; }
+    .portada-audio strong { font:900 clamp(1.5rem,3vw,1.9rem)/1.05 var(--display); letter-spacing:-.02em; }
+    .portada-audio strong em { font-weight:400; color:#ff8aa0; }
+    .portada-video { background:var(--teal); color:#fff; }
+    .portada-video strong em { color:#fff; opacity:.85; }
+    .portada-video .play {
+      align-self:center; display:grid; place-items:center; width:3.6rem; height:3.6rem;
+      border-radius:50%; border:2px solid #fff; font-size:1.3rem; padding-left:.2rem;
+      transition:transform var(--t);
+    }
+    a.obra-media:hover .play { transform:scale(1.1); }
+    .ondas { display:flex; align-items:center; gap:3px; height:2.6rem; }
+    .ondas i { flex:1; background:currentColor; border-radius:2px; opacity:.85; }
+
+    .obra-body { display:flex; flex-direction:column; flex:1; padding:1.15rem 1.25rem 1.3rem; }
+    .obra-body .pills { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.8rem; }
+    .obra-equipo { font:600 .78rem/1.3 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--guinda); margin:0 0 .35rem; }
+    .obra h3 { font-family:var(--display); font-weight:900; font-size:clamp(1.15rem,2.2vw,1.35rem); line-height:1.15; letter-spacing:-.015em; margin:0 0 .6rem; }
+    .obra p.que { color:var(--ink-soft); font-size:.95rem; margin:0 0 .9rem; }
+    .obra audio { width:100%; margin:0 0 .9rem; }
+    .obra details { margin:auto 0 1rem; font-size:.86rem; }
+    .obra details summary { cursor:pointer; font:600 .76rem/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+    .obra details ul { margin:.55rem 0 0; padding-left:1.1rem; color:var(--ink-soft); columns:2; column-gap:1.2rem; }
+    .obra details li { break-inside:avoid; margin-bottom:.15rem; }
+    .obra .acciones { display:flex; flex-wrap:wrap; gap:.55rem; }
+    .obra .tambien { font-size:.84rem; color:var(--muted); margin:.85rem 0 0; }
+    .obra .tambien a { font-weight:700; }
+
+    @media (max-width:520px) { .obra details ul { columns:1; } }
+    @media print {
+      .obra { break-inside:avoid; box-shadow:none; }
+      .obra video, .obra audio, .indice { display:none; }
+      .obra details > ul { display:block; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="var(--guinda)"/>
+        <circle cx="16" cy="16" r="10.5" fill="none" stroke="var(--paper)" stroke-width="1.3"/>
+        <ellipse cx="16" cy="16" rx="4.4" ry="10.5" fill="none" stroke="var(--paper)" stroke-width="1.1" opacity=".8"/>
+        <path d="M5.5 16h21M8 10.4h16M8 21.6h16" stroke="var(--paper)" stroke-width="1.1" opacity=".8"/>
+      </svg>
+      <span class="brand-text">
+        <strong>Seminario III</strong>
+        <small>FCA · UNAM · 1746</small>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="Secciones de la galería">
+      <a href="#paginas">Wikis</a>
+      <a href="#videos">Videos</a>
+      <a href="#escritos">Escritos</a>
+      <a href="index.html">Volver al curso</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="themeToggle" type="button" title="Cambiar entre modo claro y oscuro" aria-label="Cambiar entre modo claro y oscuro">🌙</button>
+      <button class="icon-btn" id="printBtn" type="button" title="Imprimir esta página" aria-label="Imprimir esta página">🖨</button>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="wrap">
+      <div class="galeria-head">
+        <p class="kicker">Semestre 2027-1 · Grupo 1746 · Entrega final</p>
+        <h1>Trabajos del Seminario<br><em>2027-1</em></h1>
+        <p class="lead">Cada equipo escogió una innovación, le hizo una pregunta y la siguió hasta sus números. Chips de Taiwán, robots en Coahuila, centros de datos en Texas, el puerto de Manzanillo, el SPEI y la ropa de Inditex: esto es lo que encontraron y cómo decidieron contarlo.</p>
+      </div>
+
+      <nav class="indice" aria-label="Formatos">
+        <a href="#paginas"><b>5</b><span>Wikis y páginas<small>Se abren en su sitio</small></span></a>
+        <a href="#videos"><b>4</b><span>Videos y podcasts<small>Se ven y se oyen aquí</small></span></a>
+        <a href="#escritos"><b>2</b><span>Ensayos e informes<small>En PDF</small></span></a>
+      </nav>
+
+      <!-- ═══════════════════════ WIKIS Y PÁGINAS ═══════════════════════ -->
+      <section class="bloque" id="paginas" aria-labelledby="paginasTitle">
+        <div class="section-head">
+          <p class="kicker k-blue">01 · Wikis y páginas</p>
+          <h2 id="paginasTitle">Para recorrer con calma</h2>
+          <p class="lead">Sitios que armaron los equipos, con sus gráficas, sus fuentes y sus conclusiones. Se abren en una pestaña nueva.</p>
+        </div>
+
+        <div class="obras">
+          <article class="obra">
+            <a class="obra-media" href="https://apececonomies.github.io/semiconductor-value-distribution/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <img src="assets/trabajos/wachiconductores.jpg" alt="" loading="lazy" decoding="async">
+            </a>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-blue">Wiki</span><span class="pill">Español · inglés</span></div>
+              <p class="obra-equipo">WachiConductores</p>
+              <h3>¿Quién se queda con el valor en la cadena de suministro de TSMC?</h3>
+              <p class="que">Cómo se reparten la actividad y el valor de la cadena de TSMC entre nueve economías de Asia-Pacífico, de 2020 a 2026: fábricas, proveedores, exportaciones y empleo, economía por economía, con un comparador entre países.</p>
+              <details>
+                <summary>Integrantes · 9</summary>
+                <ul>
+                  <li>Juan Carlos Cantú Morales</li>
+                  <li>Hugo Otilio Delgadillo Ríos</li>
+                  <li>Marco Antonio Fernández Martínez</li>
+                  <li>Axel García Hernández</li>
+                  <li>Mariana García Torres Guerrero</li>
+                  <li>Jesús Rodrigo Lozano Yáñez</li>
+                  <li>Josué Vidal Parra Cruz</li>
+                  <li>Mauricio Santiago Quintanar</li>
+                  <li>Aarón Luciano Zavala Rodríguez</li>
+                </ul>
+              </details>
+              <div class="acciones">
+                <a class="btn btn-primary btn-small" href="https://apececonomies.github.io/semiconductor-value-distribution/" target="_blank" rel="noopener noreferrer">Abrir la wiki ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="obra">
+            <a class="obra-media" href="https://fadelvega.github.io/senslife-wiki/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <img src="assets/trabajos/senslife.jpg" alt="" loading="lazy" decoding="async">
+            </a>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-blue">Wiki</span></div>
+              <p class="obra-equipo">Senslife</p>
+              <h3>Robots en la línea, ¿personas fuera?</h3>
+              <p class="que">Robots industriales y empleo en las autopartes de Coahuila, Nuevo León y Guanajuato. Entre 2019 y 2025 la producción por persona ocupada subió 26.6 % y el personal ocupado bajó 8.6 %.</p>
+              <details>
+                <summary>Integrantes · 6</summary>
+                <ul>
+                  <li>Frida Daniela Elguea Zaldívar</li>
+                  <li>Ameyali González Monroy</li>
+                  <li>Erick Grajeda Peralta</li>
+                  <li>Pablo Caleb Montiel de León</li>
+                  <li>Jessica Vianey Valdivia Pérez</li>
+                  <li>Ian Fadel Vega Valenzuela</li>
+                </ul>
+              </details>
+              <div class="acciones">
+                <a class="btn btn-primary btn-small" href="https://fadelvega.github.io/senslife-wiki/" target="_blank" rel="noopener noreferrer">Abrir la wiki ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="obra">
+            <a class="obra-media" href="https://alanhernandezfernandez-sketch.github.io/Dispositivos-inteligentes-y-privacidad-en-los-hogares-de-EE.-UU.-2020-2026---Se-aceptan-cookies-/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <img src="assets/trabajos/se-aceptan-cookies.jpg" alt="" loading="lazy" decoding="async">
+            </a>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-blue">Página web</span></div>
+              <p class="obra-equipo">Se Aceptan Cookies</p>
+              <h3>Dispositivos inteligentes y privacidad en los hogares de EE. UU., 2020–2026</h3>
+              <p class="que">El hogar inteligente se volvió masivo y los datos que recoge, más íntimos: voz, video, presencia y lo que ves en la tele. Los consumidores ganaron derechos en papel, pero su control en la práctica siguió siendo bajo.</p>
+              <details>
+                <summary>Integrantes · 5</summary>
+                <ul>
+                  <li>Alan Hernández Fernández</li>
+                  <li>Julián Paz Estrada</li>
+                  <li>Eric Donaldo Rosales Ramírez</li>
+                  <li>Fernanda Tapia Olvera</li>
+                  <li>Jimena Téllez Rodríguez</li>
+                </ul>
+              </details>
+              <div class="acciones">
+                <a class="btn btn-primary btn-small" href="https://alanhernandezfernandez-sketch.github.io/Dispositivos-inteligentes-y-privacidad-en-los-hogares-de-EE.-UU.-2020-2026---Se-aceptan-cookies-/" target="_blank" rel="noopener noreferrer">Abrir la página ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="obra">
+            <a class="obra-media" href="https://zowi1976-art.github.io/FUTURE-BACK-TO-THE-PAST/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <img src="assets/trabajos/future-back-to-the-past.jpg" alt="" loading="lazy" decoding="async">
+            </a>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-blue">Página interactiva</span><span class="pill">Con sonido</span></div>
+              <p class="obra-equipo">Future back to the past</p>
+              <h3>Innovation: the way back</h3>
+              <p class="que">¿Qué pasa cuando una innovación cambia la forma de consumir y, años después, la gente empieza a recuperar lo que esa innovación desplazó? Amazon Prime Video, sus anuncios, los cobros extra y las cancelaciones en México, recorridos en cinco etapas.</p>
+              <details>
+                <summary>Integrantes · 5</summary>
+                <ul>
+                  <li>Zoey Atenco Vargas</li>
+                  <li>Danna Paola Benítez Montiel</li>
+                  <li>Sofía Gómez Monroy</li>
+                  <li>Irene Martínez Acosta</li>
+                  <li>Dafne Judith Romero Barrera</li>
+                </ul>
+              </details>
+              <div class="acciones">
+                <a class="btn btn-primary btn-small" href="https://zowi1976-art.github.io/FUTURE-BACK-TO-THE-PAST/" target="_blank" rel="noopener noreferrer">Iniciar la experiencia ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="obra" id="kamikaze-sitio">
+            <a class="obra-media" href="https://xn--invitacinbodacivilemiliayricardo-xdd.my.canva.site/spei-tech-fintech-seminario-iii" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <img src="assets/trabajos/kamikaze-sitio.jpg" alt="" loading="lazy" decoding="async">
+            </a>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-blue">Sitio en Canva</span></div>
+              <p class="obra-equipo">Kamikaze</p>
+              <h3>SPEI tech: ¿quién está transformando las transferencias digitales en México?</h3>
+              <p class="que">El papel de las fintech en la evolución del SPEI: cómo creció la participación de las instituciones de fondos de pago electrónico frente a la banca tradicional, de la Ley Fintech de 2018 a 2025.</p>
+              <details>
+                <summary>Integrantes · 6</summary>
+                <ul>
+                  <li>Ramsés Alberto Becerril Betancourt</li>
+                  <li>Michel Henestrosa García</li>
+                  <li>Ximena Manzano Medrano</li>
+                  <li>Miranda Reyes Pérez</li>
+                  <li>Joshua Joshimar Rodríguez Vázquez</li>
+                  <li>Yani Mariana Velázquez Navarrete</li>
+                </ul>
+              </details>
+              <div class="acciones">
+                <a class="btn btn-primary btn-small" href="https://xn--invitacinbodacivilemiliayricardo-xdd.my.canva.site/spei-tech-fintech-seminario-iii" target="_blank" rel="noopener noreferrer">Abrir el sitio ↗</a>
+              </div>
+              <p class="tambien">El equipo también grabó un podcast: <a href="#kamikaze-podcast">escúchalo abajo ↓</a></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════ VIDEOS Y PODCASTS ═══════════════════════ -->
+      <section class="bloque" id="videos" aria-labelledby="videosTitle">
+        <div class="section-head">
+          <p class="kicker k-teal">02 · Videos y podcasts</p>
+          <h2 id="videosTitle">Para ver y para oír</h2>
+          <p class="lead">Dale play aquí mismo o descarga el archivo para llevártelo.</p>
+        </div>
+
+        <div class="obras">
+          <article class="obra">
+            <div class="obra-media">
+              <div class="portada-audio" aria-hidden="true">
+                <span class="k">Podcast · Los desvelados</span>
+                <div class="ondas" id="ondas"></div>
+                <strong>Centros de datos de IA en Texas: <em>la luz y el agua</em></strong>
+              </div>
+              <span class="dur arriba">8:32</span>
+            </div>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-teal">Podcast</span></div>
+              <p class="obra-equipo">Los desvelados</p>
+              <h3>Energía y agua de los centros de datos de IA en Texas</h3>
+              <p class="que">Detrás de cada respuesta de una inteligencia artificial hay un edificio que consume electricidad y agua. ¿Cuánta, y de dónde sale? El equipo lo sigue en Texas.</p>
+              <audio controls preload="none" src="assets/trabajos/archivos/los-desvelados_centros-de-datos-texas.mp3">
+                <a href="assets/trabajos/archivos/los-desvelados_centros-de-datos-texas.mp3">Descargar el podcast</a>
+              </audio>
+              <details>
+                <summary>Integrantes · 8</summary>
+                <ul>
+                  <li>Bruno Fernández Becerril</li>
+                  <li>Diego Ignacio González Guerra</li>
+                  <li>Alexsandra Carolina Hernández Villeda</li>
+                  <li>Diego Lara Correa</li>
+                  <li>Fernando Montaño Martínez</li>
+                  <li>César Morales Degante</li>
+                  <li>Max Cristóbal Mosso Hernández</li>
+                  <li>David Iván Romero Chávez</li>
+                </ul>
+              </details>
+              <div class="acciones">
+                <a class="btn btn-ghost btn-small" href="assets/trabajos/archivos/los-desvelados_centros-de-datos-texas.mp3" download>Descargar MP3 · 12 MB</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="obra" id="kamikaze-podcast">
+            <div class="obra-media">
+              <video controls preload="none" poster="assets/trabajos/kamikaze-podcast.jpg" src="assets/trabajos/archivos/kamikaze_podcast-spei-tech.mp4"></video>
+              <span class="dur arriba">16:35</span>
+            </div>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-teal">Podcast</span></div>
+              <p class="obra-equipo">Kamikaze</p>
+              <h3>SPEI tech · Episodio 1</h3>
+              <p class="que">La misma investigación, conversada: qué es el SPEI, qué cambió con la Ley Fintech y qué lugar ganaron las fintech frente a los bancos.</p>
+              <details>
+                <summary>Integrantes · 6</summary>
+                <ul>
+                  <li>Ramsés Alberto Becerril Betancourt</li>
+                  <li>Michel Henestrosa García</li>
+                  <li>Ximena Manzano Medrano</li>
+                  <li>Miranda Reyes Pérez</li>
+                  <li>Joshua Joshimar Rodríguez Vázquez</li>
+                  <li>Yani Mariana Velázquez Navarrete</li>
+                </ul>
+              </details>
+              <div class="acciones">
+                <a class="btn btn-ghost btn-small" href="assets/trabajos/archivos/kamikaze_podcast-spei-tech.mp4" download>Descargar MP4 · 25 MB</a>
+                <a class="btn btn-ghost btn-small" href="https://youtu.be/e15VjVGplrY" target="_blank" rel="noopener noreferrer">Verlo en YouTube ↗</a>
+              </div>
+              <p class="tambien">Y su sitio, con las gráficas: <a href="#kamikaze-sitio">arriba ↑</a></p>
+            </div>
+          </article>
+
+          <article class="obra">
+            <div class="obra-media">
+              <video controls preload="none" poster="assets/trabajos/papol.jpg" src="assets/trabajos/archivos/papol_el-dinero-en-la-era-digital.mp4"></video>
+              <span class="dur arriba">22:02</span>
+            </div>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-teal">Video</span></div>
+              <p class="obra-equipo">PAPOL</p>
+              <h3>El dinero en la era digital</h3>
+              <p class="que">De M-Pesa en Kenia a DiMo en México: cómo pagamos hoy dentro y fuera del país, qué hace el SPEI y por qué el efectivo no desaparece de un día para otro.</p>
+              <details>
+                <summary>Integrantes · 8</summary>
+                <ul>
+                  <li>Claudia Ivanna Arias Castro</li>
+                  <li>Óscar Isaac Coronado Serrano</li>
+                  <li>Paul Eduardo Cortés Zúñiga</li>
+                  <li>Ángel Ricardo de León Chávez</li>
+                  <li>Fátima Ivett Delgadillo Vázquez</li>
+                  <li>Israel Osorio Vargas</li>
+                  <li>Ana Laura Paz Zaragoza</li>
+                  <li>María Andrea Silva Jiménez</li>
+                </ul>
+              </details>
+              <div class="acciones">
+                <a class="btn btn-ghost btn-small" href="assets/trabajos/archivos/papol_el-dinero-en-la-era-digital.mp4" download>Descargar MP4 · 39 MB</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="obra" id="smiles-video">
+            <a class="obra-media" href="https://canva.link/cn0wj5al8lrjnfb" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+              <span class="portada-audio portada-video">
+                <span class="k">Video · S’Miles</span>
+                <span class="play">▶</span>
+                <strong>El puerto de Manzanillo, <em>digital y automatizado</em></strong>
+              </span>
+              <span class="dur arriba">11:18 · Canva</span>
+            </a>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-teal">Video en Canva</span></div>
+              <p class="obra-equipo">S’Miles</p>
+              <h3>Digitalización y automatización en el puerto de Manzanillo</h3>
+              <p class="que">Qué cambia en el puerto cuando se digitaliza y se automatiza: los tiempos de espera de buques, camiones y trenes, y lo que cuesta mover la carga.</p>
+              <details>
+                <summary>Integrantes · 7</summary>
+                <ul>
+                  <li>Sebastián Isay Arroyo Cueto</li>
+                  <li>Cassandra Suzette Domínguez Sánchez</li>
+                  <li>Luna Durán Peña</li>
+                  <li>Mariana Gabriela García Soberanes</li>
+                  <li>Ana Sofía Hernández Milán</li>
+                  <li>Hannia Valentina Hernández Portilla</li>
+                  <li>Odary Ameyalli Magallán Perafán</li>
+                </ul>
+              </details>
+              <div class="acciones">
+                <a class="btn btn-primary btn-small" href="https://canva.link/cn0wj5al8lrjnfb" target="_blank" rel="noopener noreferrer">Verlo en Canva ↗</a>
+              </div>
+              <p class="tambien">El informe escrito está en <a href="#smiles-informe">Ensayos e informes ↓</a></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════ ENSAYOS E INFORMES ═══════════════════════ -->
+      <section class="bloque" id="escritos" aria-labelledby="escritosTitle">
+        <div class="section-head">
+          <p class="kicker k-plum">03 · Ensayos e informes</p>
+          <h2 id="escritosTitle">Para leer de principio a fin</h2>
+          <p class="lead">Trabajos escritos, en PDF.</p>
+        </div>
+
+        <div class="obras">
+          <article class="obra" id="smiles-informe">
+            <a class="obra-media" href="assets/trabajos/archivos/smiles_puerto-de-manzanillo.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/trabajos/smiles.jpg" alt="" loading="lazy" decoding="async">
+              <span class="dur">PDF · 22 pp.</span>
+            </a>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-plum">Informe</span></div>
+              <p class="obra-equipo">S’Miles</p>
+              <h3>Digitalización y automatización en el puerto de Manzanillo</h3>
+              <p class="que">El trabajo completo detrás del video: el contexto del puerto, la digitalización intermodal, los tiempos de espera, los costos, el efecto de la pandemia y el contraste con su hipótesis.</p>
+              <details>
+                <summary>Integrantes · 7</summary>
+                <ul>
+                  <li>Sebastián Isay Arroyo Cueto</li>
+                  <li>Cassandra Suzette Domínguez Sánchez</li>
+                  <li>Luna Durán Peña</li>
+                  <li>Mariana Gabriela García Soberanes</li>
+                  <li>Ana Sofía Hernández Milán</li>
+                  <li>Hannia Valentina Hernández Portilla</li>
+                  <li>Odary Ameyalli Magallán Perafán</li>
+                </ul>
+              </details>
+              <div class="acciones">
+                <a class="btn btn-primary btn-small" href="assets/trabajos/archivos/smiles_puerto-de-manzanillo.pdf" target="_blank" rel="noopener">Leer el informe</a>
+              </div>
+              <p class="tambien">El video está en <a href="#smiles-video">Videos y podcasts ↑</a></p>
+            </div>
+          </article>
+
+          <article class="obra">
+            <a class="obra-media" href="assets/trabajos/archivos/bellozantes_ensayo-inditex.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/trabajos/bellozantes.jpg" alt="" loading="lazy" decoding="async">
+              <span class="dur">PDF · 11 pp.</span>
+            </a>
+            <div class="obra-body">
+              <div class="pills"><span class="pill pill-plum">Ensayo</span></div>
+              <p class="obra-equipo">Bellozantes</p>
+              <h3>Nanotecnología textil en Inditex</h3>
+              <p class="que">¿Cómo benefició a Inditex —Zara, Pull&amp;Bear, Bershka— llevar la nanotecnología a sus telas, en el cobro y en la seguridad de sus tiendas? Y qué preguntas deja sobre costos y medio ambiente.</p>
+              <details>
+                <summary>Integrantes · 8</summary>
+                <ul>
+                  <li>Lucila Andrade Canizalez</li>
+                  <li>Luis Omar Bárcena Romero</li>
+                  <li>Mariana Alessandra Belmont Sánchez</li>
+                  <li>Uriel García Fonseca</li>
+                  <li>Karla Alejandra Neri Murillo</li>
+                  <li>Rodrigo Pérez Martínez</li>
+                  <li>José Emiliano Rodríguez López</li>
+                  <li>Ángel Jared Rosas Ortiz</li>
+                </ul>
+              </details>
+              <div class="acciones">
+                <a class="btn btn-primary btn-small" href="assets/trabajos/archivos/bellozantes_ensayo-inditex.pdf" target="_blank" rel="noopener">Leer el ensayo</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <p style="margin-top:1rem">
+        <a class="btn btn-ghost" href="index.html">← Volver a la página del curso</a>
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="foot-grid">
+      <p>
+        <strong>Seminario de Negocios Internacionales III</strong>
+        Licenciatura en Negocios Internacionales · Facultad de Contaduría y Administración · UNAM
+      </p>
+      <p>
+        <strong>Grupo 1746 · Semestre 2027-1</strong>
+        Dr. Jorge Cardiel Herrera · <a href="mailto:semsocan2019@gmail.com">semsocan2019@gmail.com</a>
+      </p>
+    </div>
+    <p class="foot-note">Cada trabajo es de su equipo: cítalo con sus nombres.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var guardado = localStorage.getItem("sem3-27-theme");
+      root.setAttribute("data-theme", guardado ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+      var boton = document.getElementById("themeToggle");
+      var pinta = function () {
+        boton.textContent = root.getAttribute("data-theme") === "dark" ? "☀" : "🌙";
+      };
+      pinta();
+      boton.addEventListener("click", function () {
+        root.setAttribute("data-theme",
+          root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        localStorage.setItem("sem3-27-theme", root.getAttribute("data-theme"));
+        pinta();
+      });
+      document.getElementById("printBtn").addEventListener("click", function () {
+        window.print();
+      });
+
+      /* Ondas de la portada del podcast: alturas fijas, sin azar. */
+      var ondas = document.getElementById("ondas");
+      if (ondas) {
+        for (var i = 0; i < 48; i++) {
+          var h = 18 + Math.round(70 * Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.21)));
+          var barra = document.createElement("i");
+          barra.style.height = h + "%";
+          ondas.appendChild(barra);
+        }
+      }
+
+      /* Solo suena uno a la vez. */
+      var medios = document.querySelectorAll("audio, video");
+      medios.forEach(function (m) {
+        m.addEventListener("play", function () {
+          medios.forEach(function (otro) { if (otro !== m) otro.pause(); });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
